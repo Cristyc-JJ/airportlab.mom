@@ -136,7 +136,7 @@ export const BRANDS: BrandRecord[] = [
     englishName: 'Lightyear',
     logo: '/images/brands/guangnianti.webp',
     isFeatured: false,
-    registerUrl: 'https://Rumors.gntaff.com/#/?code=5bgItxnH',
+    registerUrl: 'https://gnt001.gntvipaff.cc/#/?code==5bgItxnH',
     verificationStatus: 'VERIFIED',
     summary:
       '光年梯（Lightyear）主打全程 IPLC 物理专线与 VLESS、Trojan、Hysteria 2 协议栈，月付 ¥18 起（110GB/月），另设 ¥89/年（50GB/月）限时年付及 ¥680/月（500GB）独享公网 IP 私人专线。',

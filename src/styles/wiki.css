@@ -1,0 +1,777 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.72;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-main);
+}
+
+a {
+  color: var(--link-color);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+a:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
+}
+
+a:visited {
+  color: var(--link-visited);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 6px 12px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border-color);
+  color: var(--link-color);
+  z-index: 200;
+}
+
+.skip-link:focus {
+  left: 8px;
+  top: 8px;
+}
+
+/* Reading progress bar */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--accent-line);
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 150;
+  pointer-events: none;
+}
+
+/* Header */
+.wiki-header {
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-page);
+}
+
+.wiki-header-inner {
+  max-width: var(--max-page);
+  margin: 0 auto;
+  padding: 12px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+}
+
+.wiki-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-main);
+  font-weight: 700;
+  font-size: 1.08rem;
+}
+
+.wiki-brand:visited,
+.wiki-brand:hover {
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+.wiki-brand small {
+  font-weight: 400;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.wiki-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 0.92rem;
+}
+
+.wiki-nav a {
+  padding: 3px 0;
+  white-space: nowrap;
+}
+
+.wiki-nav a[aria-current="page"] {
+  color: var(--text-main);
+  font-weight: 700;
+  border-bottom: 2px solid var(--accent-line);
+}
+
+.wiki-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wiki-search-link {
+  padding: 4px 11px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-soft);
+  color: var(--text-main);
+  font-size: 0.85rem;
+}
+
+.wiki-search-link:visited {
+  color: var(--text-main);
+}
+
+/* Container */
+.wiki-container {
+  max-width: var(--max-page);
+  margin: 0 auto;
+  padding: 22px 18px 52px;
+}
+
+/* Breadcrumbs */
+.wiki-breadcrumbs {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+}
+
+.wiki-breadcrumbs span {
+  margin: 0 6px;
+  color: var(--border-color);
+}
+
+/* Typography */
+h1 {
+  font-size: clamp(1.65rem, 2.6vw, 2.15rem);
+  line-height: 1.28;
+  margin: 0 0 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: 1.32rem;
+  line-height: 1.35;
+  margin: 30px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-light);
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 1.08rem;
+  line-height: 1.4;
+  margin: 18px 0 8px;
+  font-weight: 600;
+}
+
+p {
+  margin: 0 0 12px;
+}
+
+ul,
+ol {
+  margin: 0 0 14px;
+  padding-left: 1.45rem;
+}
+
+li {
+  margin-bottom: 5px;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.87em;
+  background: var(--bg-soft);
+  border: 1px solid var(--border-light);
+  padding: 1px 5px;
+}
+
+.wiki-meta {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+
+.wiki-lead {
+  background: var(--bg-soft);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent-line);
+  padding: 13px 16px;
+  margin-bottom: 20px;
+  font-size: 0.96rem;
+}
+
+/* Unified 3-column Portal Layout */
+.portal-layout {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr) 288px;
+  gap: 28px;
+  align-items: start;
+}
+
+.portal-layout.no-right {
+  grid-template-columns: 210px minmax(0, 1fr);
+}
+
+.portal-left-rail {
+  position: sticky;
+  top: calc(var(--header-height) + 16px);
+  max-height: calc(100dvh - var(--header-height) - 32px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #a2a9b1 #f4f6f8;
+  background: var(--bg-soft);
+  border: 1px solid var(--border-subtle);
+  padding: 14px;
+  font-size: 0.87rem;
+}
+
+.portal-rail-title {
+  font-weight: 700;
+  font-size: 0.88rem;
+  margin: 0 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-main);
+}
+
+.portal-nav-list,
+.wiki-toc-list {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+}
+
+.portal-nav-list li,
+.wiki-toc-list li {
+  margin-bottom: 4px;
+  line-height: 1.45;
+}
+
+.portal-nav-list a,
+.wiki-toc-list a {
+  display: block;
+  padding: 3px 6px;
+  border-left: 2px solid transparent;
+  color: var(--text-main);
+}
+
+.portal-nav-list a:hover,
+.wiki-toc-list a:hover {
+  background: var(--bg-hover);
+  color: var(--link-color);
+  text-decoration: none;
+}
+
+.wiki-toc-list a.is-active,
+.portal-nav-list a.is-active {
+  border-left-color: var(--accent-line);
+  background: var(--bg-hover);
+  color: var(--link-color);
+  font-weight: 600;
+}
+
+.portal-main {
+  min-width: 0;
+  max-width: var(--measure);
+}
+
+.portal-right-rail {
+  position: sticky;
+  top: calc(var(--header-height) + 16px);
+  max-height: calc(100dvh - var(--header-height) - 32px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #a2a9b1 #f4f6f8;
+  min-width: 0;
+  padding-right: 4px;
+  font-size: 0.85rem;
+}
+
+.portal-left-rail::-webkit-scrollbar,
+.portal-right-rail::-webkit-scrollbar {
+  width: 7px;
+}
+
+.portal-left-rail::-webkit-scrollbar-track,
+.portal-right-rail::-webkit-scrollbar-track {
+  background: #f4f6f8;
+}
+
+.portal-left-rail::-webkit-scrollbar-thumb,
+.portal-right-rail::-webkit-scrollbar-thumb {
+  background: #a2a9b1;
+  border-radius: 4px;
+}
+
+.portal-left-rail::-webkit-scrollbar-thumb:hover,
+.portal-right-rail::-webkit-scrollbar-thumb:hover {
+  background: #54595d;
+}
+
+.mobile-rail-summary {
+  display: none;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 10px 14px;
+  background: var(--bg-featured);
+  border: 1px solid var(--border-color);
+  margin-bottom: 10px;
+}
+
+/* Mobile collapsible TOC / Nav */
+.wiki-toc-mobile {
+  display: none;
+  background: var(--bg-soft);
+  border: 1px solid var(--border-subtle);
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+}
+
+.wiki-toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+/* Editorial Hero & Featured EdgeNova Panel */
+.editorial-hero {
+  background: var(--bg-soft);
+  border: 1px solid var(--border-subtle);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+}
+
+.editorial-kicker {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--link-color);
+  letter-spacing: 0.03em;
+  margin-bottom: 6px;
+}
+
+.editorial-subtitle {
+  font-size: 1.06rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin: 0 0 10px;
+}
+
+.editorial-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.btn-primary-plain {
+  display: inline-block;
+  padding: 7px 15px;
+  background: var(--link-color);
+  color: #ffffff;
+  border: 1px solid var(--link-color);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.btn-primary-plain:visited {
+  color: #ffffff;
+}
+
+.btn-primary-plain:hover {
+  background: var(--link-hover);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.btn-secondary-plain {
+  display: inline-block;
+  padding: 7px 15px;
+  background: var(--bg-page);
+  color: var(--link-color);
+  border: 1px solid var(--border-color);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.btn-secondary-plain:hover {
+  background: var(--bg-hover);
+  text-decoration: none;
+}
+
+/* Featured EdgeNova Showcase */
+.featured-edgenova-box {
+  background: var(--bg-featured);
+  border: 1px solid var(--border-color);
+  border-top: 3px solid var(--accent-line);
+  padding: 18px 20px;
+  margin-bottom: 24px;
+}
+
+.featured-edgenova-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.featured-spec-item {
+  background: var(--bg-page);
+  border: 1px solid var(--border-light);
+  padding: 9px 12px;
+  font-size: 0.88rem;
+}
+
+.featured-spec-item strong {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-bottom: 2px;
+}
+
+/* Infobox & Sidebar Panels */
+.wiki-infobox {
+  background: var(--bg-soft);
+  border: 1px solid var(--border-subtle);
+  padding: 13px 14px;
+  margin-bottom: 16px;
+  font-size: 0.85rem;
+}
+
+.wiki-infobox.is-featured-rail {
+  background: var(--bg-featured);
+  border-color: var(--border-color);
+  border-top: 3px solid var(--accent-line);
+}
+
+.wiki-infobox h3 {
+  margin: 0 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.95rem;
+}
+
+.wiki-infobox dl {
+  margin: 0;
+}
+
+.wiki-infobox dt {
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  margin-top: 7px;
+}
+
+.wiki-infobox dd {
+  margin: 2px 0 0;
+}
+
+.wiki-notice {
+  background: var(--bg-soft);
+  border: 1px solid var(--border-subtle);
+  padding: 11px 14px;
+  margin: 14px 0;
+  font-size: 0.9rem;
+}
+
+/* Tables */
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  margin: 12px 0 18px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.89rem;
+}
+
+th,
+td {
+  border: 1px solid var(--border-subtle);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: var(--bg-soft);
+  font-weight: 600;
+}
+
+/* Brand Directory List with Hover Summary */
+.brand-directory-list {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-page);
+  margin: 12px 0 20px;
+}
+
+.brand-dir-item {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-light);
+  transition: background-color 0.16s ease;
+}
+
+.brand-dir-item:last-child {
+  border-bottom: none;
+}
+
+.brand-dir-item:hover {
+  background: var(--bg-hover);
+}
+
+.brand-dir-item.is-featured {
+  background: var(--bg-featured);
+}
+
+.brand-dir-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+
+.brand-dir-id {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-dir-name {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.brand-dir-item:hover .brand-dir-name {
+  color: var(--link-hover);
+}
+
+.brand-dir-meta {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+.brand-dir-summary {
+  margin: 6px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+/* Directory & Indexes */
+.wiki-index-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 20px;
+  margin: 12px 0 20px;
+}
+
+.wiki-index-box {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-soft);
+  padding: 12px 15px;
+}
+
+.wiki-index-box h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  border-bottom: 1px solid var(--border-light);
+  padding-bottom: 5px;
+}
+
+.wiki-index-box ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 0.9rem;
+}
+
+/* Brand inline badge */
+.brand-row-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.brand-logo-sm {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  border: 1px solid var(--border-light);
+  background: #fff;
+  padding: 2px;
+  flex: 0 0 36px;
+}
+
+.brand-tag {
+  display: inline-block;
+  font-size: 0.76rem;
+  padding: 1px 6px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-page);
+  color: var(--link-color);
+  font-weight: 600;
+}
+
+.brand-cta-link {
+  display: inline-block;
+  padding: 6px 14px;
+  border: 1px solid var(--link-color);
+  background: var(--bg-page);
+  color: var(--link-color);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.brand-cta-link:hover {
+  background: var(--bg-hover);
+  text-decoration: none;
+}
+
+/* Subtle section reveal */
+.portal-section {
+  transition: opacity 0.28s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal-section,
+  a,
+  .brand-dir-item {
+    transition: none;
+  }
+}
+
+/* FAQ */
+.wiki-faq details {
+  border-bottom: 1px solid var(--border-light);
+  padding: 9px 0;
+}
+
+.wiki-faq summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.wiki-faq p {
+  margin: 6px 0 4px;
+  color: var(--text-secondary);
+}
+
+/* References */
+.wiki-refs {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 12px;
+  margin-top: 24px;
+}
+
+/* Footer */
+.wiki-footer {
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-soft);
+  padding: 22px 18px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.wiki-footer-inner {
+  max-width: var(--max-page);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wiki-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+
+/* Responsive breakpoints */
+@media (max-width: 1140px) {
+  .portal-layout {
+    grid-template-columns: 195px minmax(0, 1fr);
+    gap: 22px;
+  }
+  .portal-right-rail {
+    position: static;
+    max-height: none;
+    overflow-y: visible;
+    padding-right: 0;
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 767px) {
+  .portal-layout,
+  .portal-layout.no-right {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .portal-left-rail {
+    display: none;
+  }
+  .wiki-toc-mobile {
+    display: block;
+  }
+  .portal-right-rail {
+    position: static;
+    max-height: none;
+    overflow-y: visible;
+    padding-right: 0;
+    grid-column: 1;
+  }
+  .mobile-rail-summary {
+    display: block;
+  }
+  .wiki-index-grid,
+  .featured-edgenova-specs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

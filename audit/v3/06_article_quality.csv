@@ -1,0 +1,39 @@
+url,title,h1,word_count,search_intent,originality_status,information_completeness,faq_status,internal_links,revision_status
+"/basics/airport-service-components/","机场服务通常包含哪些组成部分 - AirportLab 机场推荐博客","机场服务通常包含哪些组成部分",524,"机场服务是什么",ORIGINAL_0_CROSS_DUP,COMPLETE_WITH_SOURCES,1_FAQ_SYNCED,3,DE_AI_VERIFIED
+"/basics/airport-vs-vpn-vs-proxy/","机场、VPN 和代理软件之间有什么区别 - AirportLab 机场推荐博客","机场、VPN 和代理软件之间有什么区别",1014,"机场和VPN有什么区别",ORIGINAL_0_CROSS_DUP,COMPLETE_WITH_SOURCES,2_FAQ_SYNCED,4,DE_AI_VERIFIED
+"/basics/node-regions-explained/","机场节点地区应该如何理解 - AirportLab 机场推荐博客","机场节点地区应该如何理解",658,"机场节点地区怎么选",ORIGINAL_0_CROSS_DUP,COMPLETE_WITH_SOURCES,2_FAQ_SYNCED,3,DE_AI_VERIFIED
+"/basics/what-is-airport-node/","机场节点是什么：节点、服务器和出口地址的关系 - AirportLab 机场推荐博客","机场节点是什么：节点、服务器和出口地址的关系",807,"机场节点是什么",ORIGINAL_0_CROSS_DUP,COMPLETE_WITH_SOURCES,2_FAQ_SYNCED,4,DE_AI_VERIFIED
+"/basics/what-is-airport-subscription/","机场订阅是什么：订阅链接的作用与更新方式 - AirportLab 机场推荐博客","机场订阅是什么：订阅链接的作用与更新方式",796,"机场订阅是什么意思",ORIGINAL_0_CROSS_DUP,COMPLETE_WITH_SOURCES,2_FAQ_SYNCED,3,DE_AI_VERIFIED
+"/basics/what-is-airport/","什么是机场服务：机场的基本概念与工作方式 - AirportLab 机场推荐博客","什么是机场服务：机场的基本概念与工作方式",1170,"机场是什么",ORIGINAL_0_CROSS_DUP,COMPLETE_WITH_SOURCES,2_FAQ_SYNCED,7,DE_AI_VERIFIED
+"/lines/bgp/","BGP 是什么：从网络路由角度理解 BGP 入口与多线优化 - AirportLab 机场推荐博客","BGP 是什么：从网络路由角度理解 BGP 入口与多线优化",610,"BGP机场是什么",ORIGINAL_0_CROSS_DUP,COMPLETE_WITH_SOURCES,1_FAQ_SYNCED,6,DE_AI_VERIFIED
+"/lines/cn2-gia/","CN2 GIA 是什么？电信精品网线路原理与特点说明 - AirportLab 机场推荐博客","CN2 GIA 是什么？电信精品网线路原理与特点说明",599,"CN2 GIA是什么",ORIGINAL_0_CROSS_DUP,COMPLETE_WITH_SOURCES,1_FAQ_SYNCED,3,DE_AI_VERIFIED
+"/lines/iepl/","IEPL 线路是什么？以太网国际专线原理与适用场景 - AirportLab 机场推荐博客","IEPL 线路是什么？以太网国际专线原理与适用场景",605,"IEPL机场是什么意思",ORIGINAL_0_CROSS_DUP,COMPLETE_WITH_SOURCES,1_FAQ_SYNCED,6,DE_AI_VERIFIED
+"/lines/iplc-vs-iepl/","IPLC 和 IEPL 有什么区别？技术层级与实际使用差异对比 - AirportLab 机场推荐博客","IPLC 和 IEPL 有什么区别？技术层级与实际使用差异对比",601,"IPLC和IEPL区别",ORIGINAL_0_CROSS_DUP,COMPLETE_WITH_SOURCES,1_FAQ_SYNCED,4,DE_AI_VERIFIED
+"/lines/iplc/","IPLC 线路是什么？IPLC 专线原理与机场应用说明 - AirportLab 机场推荐博客","IPLC 线路是什么？IPLC 专线原理与机场应用说明",849,"IPLC机场是什么意思",ORIGINAL_0_CROSS_DUP,COMPLETE_WITH_SOURCES,2_FAQ_SYNCED,6,DE_AI_VERIFIED
+"/lines/latency-jitter-packet-loss/","延迟、抖动和丢包分别代表什么 - AirportLab 机场推荐博客","延迟、抖动和丢包分别代表什么",451,"机场测速指标",ORIGINAL_0_CROSS_DUP,COMPLETE_WITH_SOURCES,1_FAQ_SYNCED,3,DE_AI_VERIFIED
+"/lines/routing-paths/","机场节点的路由路径如何理解 - AirportLab 机场推荐博客","机场节点的路由路径如何理解",445,"机场线路如何选择",ORIGINAL_0_CROSS_DUP,COMPLETE_WITH_SOURCES,1_FAQ_SYNCED,3,DE_AI_VERIFIED
+"/lines/transit-vs-direct/","中转线路与直连线路的区别 - AirportLab 机场推荐博客","中转线路与直连线路的区别",520,"中转机场是什么意思",ORIGINAL_0_CROSS_DUP,COMPLETE_WITH_SOURCES,1_FAQ_SYNCED,3,DE_AI_VERIFIED
+"/plans/how-to-calculate-traffic/","机场流量应该如何计算？实际可用额度与单位成本公式 - AirportLab 机场推荐博客","机场流量应该如何计算？实际可用额度与单位成本公式",540,"机场流量怎么算",ORIGINAL_0_CROSS_DUP,COMPLETE_WITH_SOURCES,1_FAQ_SYNCED,3,DE_AI_VERIFIED
+"/plans/monthly-quarterly-annual/","月付、季付和年付套餐有什么区别？周期选择与风险评估 - AirportLab 机场推荐博客","月付、季付和年付套餐有什么区别？周期选择与风险评估",433,"机场月付是什么意思",ORIGINAL_0_CROSS_DUP,COMPLETE_WITH_SOURCES,1_FAQ_SYNCED,3,DE_AI_VERIFIED
+"/plans/multi-device-limit/","机场多设备同时在线是什么意思？设备限制与 IP 限制区分 - AirportLab 机场推荐博客","机场多设备同时在线是什么意思？设备限制与 IP 限制区分",446,"机场多设备支持",ORIGINAL_0_CROSS_DUP,COMPLETE_WITH_SOURCES,1_FAQ_SYNCED,3,DE_AI_VERIFIED
+"/plans/onetime-vs-recurring/","一次性流量包与周期流量套餐的区别 - AirportLab 机场推荐博客","一次性流量包与周期流量套餐的区别",504,"机场不限时流量包",ORIGINAL_0_CROSS_DUP,COMPLETE_WITH_SOURCES,1_FAQ_SYNCED,5,DE_AI_VERIFIED
+"/plans/renewal-and-validity/","机场套餐续费与有效期如何理解 - AirportLab 机场推荐博客","机场套餐续费与有效期如何理解",294,"机场套餐有效期",ORIGINAL_0_CROSS_DUP,COMPLETE_WITH_SOURCES,1_FAQ_SYNCED,3,DE_AI_VERIFIED
+"/plans/traffic-multiplier/","机场流量倍率是什么？1x、2x 与 0.5x 倍率计费原理 - AirportLab 机场推荐博客","机场流量倍率是什么？1x、2x 与 0.5x 倍率计费原理",518,"机场倍率是什么意思",ORIGINAL_0_CROSS_DUP,COMPLETE_WITH_SOURCES,1_FAQ_SYNCED,6,DE_AI_VERIFIED
+"/plans/traffic-reset/","机场流量重置是什么意思？按月重置与手动重置规则 - AirportLab 机场推荐博客","机场流量重置是什么意思？按月重置与手动重置规则",375,"机场流量重置",ORIGINAL_0_CROSS_DUP,COMPLETE_WITH_SOURCES,1_FAQ_SYNCED,3,DE_AI_VERIFIED
+"/protocols/clash-vs-mihomo/","Clash 与 Mihomo 有什么区别？内核演进与客户端选择 - AirportLab 机场推荐博客","Clash 与 Mihomo 有什么区别？内核演进与客户端选择",483,"Clash是什么",ORIGINAL_0_CROSS_DUP,COMPLETE_WITH_SOURCES,1_FAQ_SYNCED,3,DE_AI_VERIFIED
+"/protocols/hysteria2/","Hysteria 2 协议基础知识：基于 QUIC 的高丢包优化原理 - AirportLab 机场推荐博客","Hysteria 2 协议基础知识：基于 QUIC 的高丢包优化原理",343,"Hysteria 2是什么",ORIGINAL_0_CROSS_DUP,COMPLETE_WITH_SOURCES,1_FAQ_SYNCED,3,DE_AI_VERIFIED
+"/protocols/shadowrocket-basics/","Shadowrocket 客户端使用基础：iOS 订阅导入与规则模式 - AirportLab 机场推荐博客","Shadowrocket 客户端使用基础：iOS 订阅导入与规则模式",491,"Shadowrocket怎么使用",ORIGINAL_0_CROSS_DUP,COMPLETE_WITH_SOURCES,1_FAQ_SYNCED,3,DE_AI_VERIFIED
+"/protocols/shadowsocks/","Shadowsocks 协议基础知识：原理、加密套件与适用特征 - AirportLab 机场推荐博客","Shadowsocks 协议基础知识：原理、加密套件与适用特征",505,"Shadowsocks是什么",ORIGINAL_0_CROSS_DUP,COMPLETE_WITH_SOURCES,1_FAQ_SYNCED,3,DE_AI_VERIFIED
+"/protocols/sing-box-basics/","sing-box 客户端使用基础：通用代理平台与 JSON 配置特性 - AirportLab 机场推荐博客","sing-box 客户端使用基础：通用代理平台与 JSON 配置特性",409,"sing-box是什么",ORIGINAL_0_CROSS_DUP,COMPLETE_WITH_SOURCES,1_FAQ_SYNCED,3,DE_AI_VERIFIED
+"/protocols/trojan/","Trojan 协议基础知识：TLS 伪装原理与证书校验要求 - AirportLab 机场推荐博客","Trojan 协议基础知识：TLS 伪装原理与证书校验要求",314,"Trojan协议是什么",ORIGINAL_0_CROSS_DUP,COMPLETE_WITH_SOURCES,1_FAQ_SYNCED,3,DE_AI_VERIFIED
+"/protocols/v2rayn-basics/","v2rayN 客户端使用基础：Windows 核心切换与系统代理 - AirportLab 机场推荐博客","v2rayN 客户端使用基础：Windows 核心切换与系统代理",490,"v2rayN怎么使用",ORIGINAL_0_CROSS_DUP,COMPLETE_WITH_SOURCES,1_FAQ_SYNCED,3,DE_AI_VERIFIED
+"/protocols/vless/","VLESS 协议基础知识：轻量化设计与 Reality 传输特征 - AirportLab 机场推荐博客","VLESS 协议基础知识：轻量化设计与 Reality 传输特征",370,"VLESS是什么",ORIGINAL_0_CROSS_DUP,COMPLETE_WITH_SOURCES,1_FAQ_SYNCED,3,DE_AI_VERIFIED
+"/protocols/vmess/","VMess 协议基础知识：V2Ray 核心协议机制与时间同步要求 - AirportLab 机场推荐博客","VMess 协议基础知识：V2Ray 核心协议机制与时间同步要求",314,"VMess是什么",ORIGINAL_0_CROSS_DUP,COMPLETE_WITH_SOURCES,1_FAQ_SYNCED,3,DE_AI_VERIFIED
+"/guides/how-to-compare-plan-prices/","机场套餐价格应该如何比较？避免低价错觉与周期倒挂 - AirportLab 机场推荐博客","机场套餐价格应该如何比较？避免低价错觉与周期倒挂",279,"机场套餐如何比较",ORIGINAL_0_CROSS_DUP,COMPLETE_WITH_SOURCES,1_FAQ_SYNCED,3,DE_AI_VERIFIED
+"/guides/how-to-read-airport-info/","2026–2027 机场推荐：如何阅读机场服务资料与筛选依据 - AirportLab 机场推荐博客","2026–2027 机场推荐：如何阅读机场服务资料与筛选依据",635,"2026–2027机场推荐",ORIGINAL_0_CROSS_DUP,COMPLETE_WITH_SOURCES,2_FAQ_SYNCED,8,DE_AI_VERIFIED
+"/guides/node-connection-troubleshooting/","机场节点连接失败的基础排查方法 - AirportLab 机场推荐博客","机场节点连接失败的基础排查方法",296,"机场节点连接失败",ORIGINAL_0_CROSS_DUP,COMPLETE_WITH_SOURCES,1_FAQ_SYNCED,3,DE_AI_VERIFIED
+"/guides/peak-hour-speed-changes/","机场晚高峰速度变化的常见原因 - AirportLab 机场推荐博客","机场晚高峰速度变化的常见原因",373,"机场晚高峰卡顿",ORIGINAL_0_CROSS_DUP,COMPLETE_WITH_SOURCES,1_FAQ_SYNCED,3,DE_AI_VERIFIED
+"/guides/subscription-update-troubleshooting/","机场订阅更新失败的排查方法 - AirportLab 机场推荐博客","机场订阅更新失败的排查方法",345,"机场订阅失效怎么办",ORIGINAL_0_CROSS_DUP,COMPLETE_WITH_SOURCES,1_FAQ_SYNCED,3,DE_AI_VERIFIED
+"/guides/understanding-line-descriptions/","如何理解机场公开的线路介绍？区分架构术语与营销声称 - AirportLab 机场推荐博客","如何理解机场公开的线路介绍？区分架构术语与营销声称",319,"机场线路资料怎么看",ORIGINAL_0_CROSS_DUP,COMPLETE_WITH_SOURCES,1_FAQ_SYNCED,3,DE_AI_VERIFIED
+"/guides/verify-service-reliability/","如何判断机场服务信息是否可靠？资料核验与风险信号 - AirportLab 机场推荐博客","如何判断机场服务信息是否可靠？资料核验与风险信号",301,"机场服务信息如何核实",ORIGINAL_0_CROSS_DUP,COMPLETE_WITH_SOURCES,1_FAQ_SYNCED,3,DE_AI_VERIFIED
+"/guides/what-to-check-before-buying/","选择机场时应该核对哪些信息？付款前六项必查清单 - AirportLab 机场推荐博客","选择机场时应该核对哪些信息？付款前六项必查清单",510,"机场购买前注意事项",ORIGINAL_0_CROSS_DUP,COMPLETE_WITH_SOURCES,1_FAQ_SYNCED,4,DE_AI_VERIFIED

@@ -1,0 +1,25 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="资料核验方法与来源优先级 - AirportLab 机场推荐博客"
+  description="说明 AirportLab 采集与核对 12 家机场品牌价格、线路、协议与注册入口的优先级标准及冲突处理规范。"
+  updatedAt="2026-12-12"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '资料核验方法', url: '/methodology/' }]}
+>
+  <article data-pagefind-body>
+    <h1>资料核验方法与来源优先级</h1>
+    <div class="wiki-lead">
+      为避免过时快照与单一来源偏差，本站对品牌与技术资料采用分层核验与冲突留档制度。
+    </div>
+    <h2>1. 信息来源优先级</h2>
+    <ol>
+      <li>用户当前确认的品牌官方注册入口与正式档案；</li>
+      <li>品牌官网实时公开页面（登录后结算页）；</li>
+      <li>第三方参考资料库（<code>fanqiangjichang.cc</code>、<code>jichangssr.vip</code>）；</li>
+      <li>历史快照资料（仅作参考，不覆盖当前事实）。</li>
+    </ol>
+    <h2>2. 冲突与缺失处理</h2>
+    <p>出现同一品牌不同来源价格不一致（例如边缘节点年付 ¥89 与 ¥98 记录）或细分档位需登录后查看时，本站均标注为 <code>CONFLICT</code> 或 <code>PENDING_VERIFY</code>，不擅自补齐缺失数字。</p>
+  </article>
+</BaseLayout>

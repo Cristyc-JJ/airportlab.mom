@@ -1,0 +1,13 @@
+order,brand,slug,register_url,protocol,verification_status,cta_enabled,notes
+01,边缘节点,edgenova,https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9,HTTPS,VERIFIED,YES,注册页实测正常渲染；年付¥89/¥98与不限时包口径冲突已标注
+02,极连云,jilianyun,https://vipmjj01.jlyvipaff.com/#/?code=Uc4Y2yl5,HTTPS,VERIFIED,YES,注册表单实测正常渲染；年付口径差异与部分周期倒挂已标注
+03,光年梯,guangnianti,https://Rumors.gntaff.com/#/?code=5bgItxnH,HTTPS,VERIFIED,YES,线路检测页正常；协议与年付口径差异已标注
+04,速界,speedworld,https://wudaogang.speedworldaff.com/#/register?code=HOJbbjuY,HTTPS,VERIFIED,YES,线路检测页正常；流量口径差异与超速版年付倒挂已标注
+05,快狸,kuaili,https://yj2081.kuailiaff.com/#/register?code=531W9eSU,HTTPS,VERIFIED,YES,线路检测页正常；线路双口径与iOS支持待核实已标注
+06,可信云,kexinyun,https://shadow_vps.kosingaff.com/#/register?code=R2ekQaIx,HTTPS,VERIFIED,YES,线路检测页正常；节点数双口径已标注
+07,云界线,yunjiexian,https://youxia01.yunjiexianaff.com/#/?code=XSJTV7XT,HTTPS,VERIFIED,YES,候选地址实测跳转874x6bvz.yunjiettw.xyz/#/register并自动填入XSJTV7XT，已验证后启用CTA
+08,大佬云,dalaoyun,https://liu01.dalaoyunaff.com/#/?code=LqIwc3Nf,HTTPS,VERIFIED,YES,线路检测页正常；月付起步与协议双口径已标注
+09,环球梯,huanqiuti,https://123pps01.huanqiutiaff.com/#/?code=1T3PsUTF,HTTPS,VERIFIED,YES,线路检测页正常；官网登录态流量待核实
+10,闪电鼠,shandianshu,https://eothvip01.shandianshuaff.com/#/?code=EfJpujr9,HTTPS,VERIFIED,YES,线路检测页正常；官网登录态流量待核实
+11,榴莲云,liulianyun,http://853vip01.liulianyunaff.com/#/?code=cFwn3C3v,HTTP,VERIFIED_HTTP_REDIRECT,YES,严格保留原始HTTP协议，实测308跳转HTTPS后进入登录页
+12,神行加速,shenxingjiasu,https://fugui0077.shenxingaff.com/#/?code=5L345JjO,HTTPS,VERIFIED,YES,线路检测页正常；官网登录态流量待核实

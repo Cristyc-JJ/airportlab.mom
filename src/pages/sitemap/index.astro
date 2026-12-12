@@ -1,0 +1,62 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { BRANDS } from '@/data/brands';
+
+const articles = await getCollection('wiki');
+const groups = [
+  ['basics', '机场基础'],
+  ['lines', '线路与节点'],
+  ['plans', '套餐与计费'],
+  ['protocols', '协议与客户端'],
+  ['guides', '机场选购'],
+] as const;
+---
+<BaseLayout
+  title="HTML 站点地图 - AirportLab 机场推荐博客"
+  description="AirportLab 全站页面与百科词条完整目录，涵盖机场基础、线路节点、套餐计费、协议客户端、选购指南、12 家品牌档案及说明页面。"
+  updatedAt="2026-12-12"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: 'HTML 站点地图', url: '/sitemap/' }]}
+>
+  <article>
+    <h1>HTML 站点地图</h1>
+    <div class="wiki-lead">本站全部页面按知识栏目汇总如下，另提供 <a href="/sitemap-index.xml">XML Sitemap</a> 与 <a href="/rss.xml">RSS 订阅</a>。</div>
+
+    <div class="wiki-index-grid">
+      {groups.map(([cat, label]) => (
+        <div class="wiki-index-box">
+          <h3><a href={`/${cat}/`}>{label}</a></h3>
+          <ul>
+            {articles
+              .filter((a) => a.data.category === cat)
+              .map((a) => (
+                <li><a href={`/${a.id.replace(/\.md$/, '')}/`}>{a.data.h1}</a></li>
+              ))}
+          </ul>
+        </div>
+      ))}
+
+      <div class="wiki-index-box">
+        <h3><a href="/brands/">品牌资料档案（12 家）</a></h3>
+        <ul>
+          {BRANDS.map((b) => (
+            <li><a href={`/brands/${b.slug}/`}>{b.name}（{b.englishName}）</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="wiki-index-box">
+        <h3>站点说明与工具页面</h3>
+        <ul>
+          <li><a href="/">首页：2026–2027 机场推荐知识指南</a></li>
+          <li><a href="/faq/">常见问题汇编</a></li>
+          <li><a href="/search/">站内搜索</a></li>
+          <li><a href="/about/">关于 AirportLab</a></li>
+          <li><a href="/methodology/">资料核验方法</a></li>
+          <li><a href="/privacy/">隐私说明</a></li>
+          <li><a href="/disclaimer/">免责声明</a></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

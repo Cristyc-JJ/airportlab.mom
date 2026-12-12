@@ -1,0 +1,189 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { BRANDS, FEATURED_BRAND } from '@/data/brands';
+
+const allArticles = await getCollection('wiki');
+const byCategory = (cat: string) => allArticles.filter((a) => a.data.category === cat);
+const articleUrl = (entry: (typeof allArticles)[number]) => `/${entry.id.replace(/\.md$/, '')}/`;
+
+const basics = byCategory('basics');
+const lines = byCategory('lines');
+const plans = byCategory('plans');
+const protocols = byCategory('protocols');
+const guides = byCategory('guides');
+const recent = [...allArticles].slice(0, 8);
+
+const homeFaqs = [
+  {
+    q: 'AirportLab 与其他机场推荐排行榜网站有什么不同？',
+    a: 'AirportLab 不做商业排行榜和品牌海报展示，而是采用纯文字百科结构，系统解释机场基础概念、IPLC/IEPL/BGP 线路原理、流量倍率计算、协议与客户端使用，以及 12 家品牌的客观文字档案。',
+  },
+  {
+    q: '2026–2027 年选择机场应该按什么顺序核对？',
+    a: '建议按「客户端兼容性 → 常用节点地区 → 流量倍率与实际月付成本 → 线路架构与双入口冗余 → 退款与长周期风险」的顺序核对，首次购买优先选择月付或体验小包。',
+  },
+  {
+    q: '为什么品牌资料索引中只把边缘节点列为重点介绍？',
+    a: '全站仅设边缘节点（EdgeNova）为唯一重点介绍品牌，其余 11 家均为中性资料档案。展示顺序为指定原始目录顺序，不代表同条件实测速度排名。',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: homeFaqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+<BaseLayout
+  title="2026–2027机场推荐知识指南｜AirportLab 机场推荐博客"
+  description="机场推荐博客（AirportLab）专注整理机场服务、网络线路、节点、套餐计费、代理协议、客户端使用及 12 家品牌资料档案，采用纯文字百科结构帮助读者理性选择。"
+  updatedAt="2026-12-12"
+  structuredData={faqSchema}
+>
+  <article data-pagefind-body>
+    <h1>2026–2027机场推荐知识指南</h1>
+    <div class="wiki-meta">
+      <span>站点：AirportLab（机场推荐博客）</span>
+      <span>收录词条：{allArticles.length} 篇</span>
+      <span>品牌档案：{BRANDS.length} 家</span>
+      <span>最后更新：2026-12-12</span>
+    </div>
+
+    <div class="wiki-lead">
+      机场推荐博客（AirportLab）专注整理机场服务、网络线路、节点、套餐计费、代理协议和客户端使用知识。通过概念解释、资料核对和操作指南，帮助读者理解不同机场服务之间的区别，并了解选择机场时需要关注的实际因素。
+    </div>
+
+    <section aria-labelledby="sec-intro">
+      <h2 id="sec-intro">一、网站介绍与阅读逻辑</h2>
+      <p>
+        本站采用「概念解释 → 技术原理 → 类型区分 → 套餐知识 → 使用方法 → 选择依据 → 品牌资料」的知识组织顺序。全站不设商业排行榜，不虚构测速数字与运营年限，所有存在多来源差异的价格或线路记录均会保留原始口径并标注冲突。
+      </p>
+    </section>
+
+    <section aria-labelledby="sec-directory">
+      <h2 id="sec-directory">二、机场知识总目录</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>知识栏目</th><th>涵盖主题</th><th>词条数量</th><th>栏目入口</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>机场基础</strong></td><td>机场概念、与 VPN/代理软件区别、节点、订阅、地区特征</td><td>{basics.length}</td><td><a href="/basics/">进入机场基础</a></td></tr>
+            <tr><td><strong>线路与节点</strong></td><td>IPLC、IEPL、BGP、CN2 GIA、中转与直连、延迟/抖动/丢包</td><td>{lines.length}</td><td><a href="/lines/">进入线路与节点</a></td></tr>
+            <tr><td><strong>套餐与计费</strong></td><td>流量倍率、用量计算、月/季/年付、不限时包、重置与多设备</td><td>{plans.length}</td><td><a href="/plans/">进入套餐与计费</a></td></tr>
+            <tr><td><strong>协议与客户端</strong></td><td>Shadowsocks、VMess、VLESS、Trojan、Hysteria 2、Clash/Mihomo、Shadowrocket、v2rayN、sing-box</td><td>{protocols.length}</td><td><a href="/protocols/">进入协议与客户端</a></td></tr>
+            <tr><td><strong>机场选购</strong></td><td>2026–2027 资料阅读方法、购买前核对、比价、晚高峰与故障排查</td><td>{guides.length}</td><td><a href="/guides/">进入机场选购</a></td></tr>
+            <tr><td><strong>品牌资料</strong></td><td>边缘节点唯一重点介绍及 12 家品牌纯文字档案</td><td>{BRANDS.length}</td><td><a href="/brands/">进入品牌资料</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="sec-basics">
+      <h2 id="sec-basics">三、基础概念索引</h2>
+      <div class="wiki-index-box">
+        <ul>
+          {basics.map((item) => (
+            <li><a href={articleUrl(item)}>{item.data.h1}</a> — {item.data.summary}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="sec-lines">
+      <h2 id="sec-lines">四、线路与节点索引</h2>
+      <div class="wiki-index-box">
+        <ul>
+          {lines.map((item) => (
+            <li><a href={articleUrl(item)}>{item.data.h1}</a> — {item.data.summary}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="sec-plans">
+      <h2 id="sec-plans">五、套餐与计费索引</h2>
+      <div class="wiki-index-box">
+        <ul>
+          {plans.map((item) => (
+            <li><a href={articleUrl(item)}>{item.data.h1}</a> — {item.data.summary}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="sec-protocols">
+      <h2 id="sec-protocols">六、协议与客户端索引</h2>
+      <div class="wiki-index-box">
+        <ul>
+          {protocols.map((item) => (
+            <li><a href={articleUrl(item)}>{item.data.h1}</a> — {item.data.summary}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="sec-guides">
+      <h2 id="sec-guides">七、2026–2027 机场推荐与选购指南</h2>
+      <div class="wiki-index-box">
+        <ul>
+          {guides.map((item) => (
+            <li><a href={articleUrl(item)}>{item.data.h1}</a> — {item.data.summary}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="sec-brands">
+      <h2 id="sec-brands">八、机场品牌资料索引（12 家）</h2>
+      <p>
+        <strong>唯一重点介绍：</strong>
+        <a href={`/brands/${FEATURED_BRAND.slug}/`}>{FEATURED_BRAND.name}（{FEATURED_BRAND.englishName}）</a> — {FEATURED_BRAND.summary}
+      </p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>编号</th><th>品牌名称</th><th>月付起步参考</th><th>线路标签</th><th>协议</th><th>档案</th></tr>
+          </thead>
+          <tbody>
+            {BRANDS.map((b) => (
+              <tr>
+                <td>#{String(b.order).padStart(2, '0')}</td>
+                <td><a href={`/brands/${b.slug}/`}>{b.name}</a>{b.isFeatured ? '（重点介绍）' : ''}</td>
+                <td>{b.monthlyPriceSummary}</td>
+                <td>{b.lineInfo}</td>
+                <td>{b.protocols.join(' / ')}</td>
+                <td><a href={`/brands/${b.slug}/`}>查看档案</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="sec-recent">
+      <h2 id="sec-recent">九、近期更新词条</h2>
+      <ul>
+        {recent.map((item) => (
+          <li><time datetime={item.data.updatedAt}>{item.data.updatedAt}</time> — [{item.data.categoryLabel}] <a href={articleUrl(item)}>{item.data.h1}</a></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="wiki-faq" aria-labelledby="sec-faq">
+      <h2 id="sec-faq">十、常见问题</h2>
+      {homeFaqs.map((f, idx) => (
+        <details open={idx === 0}>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+      <p style="margin-top:12px;"><a href="/faq/">浏览全部常见问题汇编</a></p>
+    </section>
+  </article>
+</BaseLayout>

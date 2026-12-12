@@ -1,0 +1,25 @@
+{
+  "name": "airportlab-mom",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro check && astro build",
+    "postbuild": "npx pagefind --site dist",
+    "audit": "node scripts/audit-airportlab.mjs",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.15",
+    "@astrojs/sitemap": "^3.7.0",
+    "astro": "^5.16.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.6",
+    "pagefind": "^1.4.0",
+    "playwright": "^1.57.0",
+    "typescript": "^5.9.3"
+  }
+}

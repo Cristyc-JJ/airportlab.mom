@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Disallow: /*?*
+Disallow: /*.json$
+
+Sitemap: https://airportlab.mom/sitemap-index.xml

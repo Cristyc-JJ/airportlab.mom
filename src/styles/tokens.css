@@ -1,0 +1,21 @@
+:root {
+  --bg-page: #ffffff;
+  --bg-soft: #f8f9fa;
+  --bg-panel: #f4f6f8;
+  --bg-hover: #eef3fa;
+  --bg-featured: #f6f9fe;
+  --text-main: #202122;
+  --text-secondary: #54595d;
+  --link-color: #0645ad;
+  --link-hover: #1d4ed8;
+  --link-visited: #0b0080;
+  --border-color: #a2a9b1;
+  --border-subtle: #d5d9de;
+  --border-light: #eaecf0;
+  --accent-line: #0645ad;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --max-page: 1380px;
+  --measure: 820px;
+  --header-height: 54px;
+}

@@ -1,0 +1,85 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { BRANDS, FEATURED_BRAND } from '@/data/brands';
+---
+<BaseLayout
+  title="机场品牌资料索引（12 家档案）- AirportLab 机场推荐博客"
+  description="AirportLab 12 家机场品牌纯文字档案索引。边缘节点为唯一重点介绍品牌，其余 11 家采用中性资料档案展示，不设排行榜、不按价格或节点数自动排序。"
+  updatedAt="2026-12-12"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '品牌资料', url: '/brands/' }]}
+>
+  <article data-pagefind-body>
+    <h1>机场品牌资料索引（12 家）</h1>
+    <div class="wiki-meta">
+      <span>收录数量：12 家</span>
+      <span>排列方式：按指定原始目录顺序（非性能排名）</span>
+      <span>更新日期：2026-12-12</span>
+    </div>
+    <div class="wiki-lead">
+      本栏目以纯文字百科档案形式记录 12 家机场品牌的公开资料、套餐周期、线路标签、协议支持与多来源冲突提示。<strong>边缘节点（EdgeNova）</strong>为全站唯一重点介绍品牌；其余 11 家均为中性资料档案，不设第一名、第二名或第三名排行标签。
+    </div>
+
+    <h2>1. 唯一重点介绍：边缘节点（EdgeNova）</h2>
+    <div class="wiki-notice">
+      <div class="brand-row-head">
+        <img class="brand-logo-sm" src={FEATURED_BRAND.logo} alt="边缘节点 Logo" width="36" height="36" />
+        <div>
+          <strong>{FEATURED_BRAND.name}（{FEATURED_BRAND.englishName}）</strong>
+          <span class="brand-tag">唯一重点介绍</span>
+        </div>
+      </div>
+      <p>作为全站唯一重点介绍品牌，边缘节点提供月付体验小包、常规梯度、限时年付及一次性不限时流量包等多周期方案，全线标注 IPLC 与 1x 倍率。</p>
+      <p>
+        <strong>起步月付：</strong>{FEATURED_BRAND.monthlyPriceSummary} ｜ <strong>线路：</strong>{FEATURED_BRAND.lineInfo}
+      </p>
+      <p>
+        <a href={`/brands/${FEATURED_BRAND.slug}/`}>查看边缘节点完整档案</a> ｜
+        <a href={FEATURED_BRAND.registerUrl} target="_blank" rel="sponsored nofollow noopener">官网注册入口</a>
+      </p>
+    </div>
+
+    <h2>2. 12 家品牌文字档案总表</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>序号</th>
+            <th>品牌</th>
+            <th>月付参考</th>
+            <th>线路资料</th>
+            <th>协议</th>
+            <th>倍率</th>
+            <th>档案页</th>
+            <th>注册入口</th>
+          </tr>
+        </thead>
+        <tbody>
+          {BRANDS.map((b) => (
+            <tr>
+              <td>{String(b.order).padStart(2, '0')}</td>
+              <td>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <img src={b.logo} alt={`${b.name} Logo`} width="24" height="24" style="object-fit:contain;flex:0 0 24px;" loading="lazy" />
+                  <a href={`/brands/${b.slug}/`}><strong>{b.name}</strong></a>
+                  {b.isFeatured && <span class="brand-tag">重点</span>}
+                </div>
+              </td>
+              <td>{b.monthlyPriceSummary}</td>
+              <td>{b.lineInfo}</td>
+              <td>{b.protocols.join(' / ')}</td>
+              <td>{b.multiplier}</td>
+              <td><a href={`/brands/${b.slug}/`}>查看档案</a></td>
+              <td><a href={b.registerUrl} target="_blank" rel="sponsored nofollow noopener">官方入口</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. 资料核验说明</h2>
+    <ul>
+      <li>所有价格与线路信息均来自用户品牌档案 V3.0、<code>fanqiangjichang.cc</code> 与 <code>jichangssr.vip</code>，并标明了来源差异与待核实项。</li>
+      <li>本站未对上述品牌开展同条件实测，不虚构延迟、速度或可用率数字。</li>
+    </ul>
+  </article>
+</BaseLayout>

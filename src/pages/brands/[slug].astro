@@ -1,0 +1,153 @@
+---
+import WikiLayout from '@/layouts/WikiLayout.astro';
+import { BRANDS, type BrandRecord } from '@/data/brands';
+
+export function getStaticPaths() {
+  return BRANDS.map((brand) => ({ params: { slug: brand.slug }, props: { brand } }));
+}
+
+const { brand } = Astro.props as { brand: BrandRecord };
+const headings = [
+  { depth: 2, slug: 'summary', text: '1. 品牌简介' },
+  { depth: 2, slug: 'basic', text: '2. 基础资料' },
+  { depth: 2, slug: 'lines', text: '3. 线路信息与节点地区' },
+  { depth: 2, slug: 'plans', text: '4. 套餐资料' },
+  { depth: 2, slug: 'protocols', text: '5. 协议支持与客户端兼容' },
+  { depth: 2, slug: 'entry', text: '6. 注册入口与核验记录' },
+];
+
+const sources = brand.sources.map((s) => ({
+  label: s,
+  note: `用于交叉核对 ${brand.name} 公开套餐、协议与线路字段`,
+}));
+---
+<WikiLayout
+  title={`${brand.name}（${brand.englishName}）品牌资料档案 - AirportLab 机场推荐博客`}
+  h1={`${brand.name}（${brand.englishName}）品牌资料档案`}
+  description={`${brand.name}（${brand.englishName}）纯文字品牌档案，记录线路资料、节点地区、套餐周期、月付/年付/一次性价格、流量倍率、协议与客户端支持及资料来源冲突。`}
+  categoryLabel="品牌资料"
+  updatedAt={brand.updatedAt}
+  sourceType={brand.isFeatured ? '唯一重点介绍品牌档案' : '中性品牌资料档案'}
+  summary={brand.summary}
+  headings={headings}
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '品牌资料', url: '/brands/' }, { name: brand.name, url: `/brands/${brand.slug}/` }]}
+  faq={brand.faq}
+  sources={sources}
+  extraTitle={`${brand.name} 信息框`}
+  extraItems={[
+    { dt: '英文名称', dd: brand.englishName },
+    { dt: '月付起步', dd: brand.monthlyPriceSummary },
+    { dt: '流量倍率', dd: brand.multiplier },
+    { dt: '主要协议', dd: brand.protocols.join(' / ') },
+    { dt: '更新时间', dd: brand.updatedAt },
+  ]}
+  relatedLinks={[
+    { href: '/guides/how-to-read-airport-info/', label: '如何阅读机场套餐与资料' },
+    { href: '/lines/iplc/', label: 'IPLC 线路是什么' },
+    { href: '/plans/traffic-multiplier/', label: '机场流量倍率是什么' },
+    { href: '/brands/', label: '返回全部 12 家品牌索引' },
+  ]}
+>
+  <div class="brand-row-head">
+    <img class="brand-logo-sm" src={brand.logo} alt={`${brand.name} Logo`} width="36" height="36" />
+    <div>
+      <strong>{brand.name}（{brand.englishName}）</strong>
+      {brand.isFeatured && <span class="brand-tag" style="margin-left:8px;">全站唯一重点介绍</span>}
+      <div style="font-size:0.84rem;color:var(--text-secondary);">目录编号：#{String(brand.order).padStart(2, '0')}（非性能排名）</div>
+    </div>
+  </div>
+
+  <section aria-labelledby="summary">
+    <h2 id="summary">1. 品牌简介</h2>
+    <p>{brand.summary}</p>
+  </section>
+
+  <section aria-labelledby="basic">
+    <h2 id="basic">2. 基础资料</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">字段</th><th scope="col">已核对内容</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">品牌名称</th><td>{brand.name}（{brand.englishName}）</td></tr>
+          <tr><th scope="row">套餐周期</th><td>{brand.cyclesSummary}</td></tr>
+          <tr><th scope="row">月付参考</th><td>{brand.monthlyPriceSummary}</td></tr>
+          <tr><th scope="row">年付参考</th><td>{brand.annualPriceSummary}</td></tr>
+          <tr><th scope="row">一次性套餐</th><td>{brand.oneTimeSummary}</td></tr>
+          <tr><th scope="row">流量范围</th><td>{brand.trafficSummary}</td></tr>
+          <tr><th scope="row">流量倍率</th><td>{brand.multiplier}</td></tr>
+          <tr><th scope="row">设备支持</th><td>{brand.deviceLimit}</td></tr>
+          <tr><th scope="row">退款说明</th><td>{brand.refundPolicy}</td></tr>
+          <tr><th scope="row">优惠码记录</th><td>{brand.promoCode}</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="lines">
+    <h2 id="lines">3. 线路信息与节点地区</h2>
+    <p><strong>线路资料：</strong>{brand.lineInfo}</p>
+    <p><strong>节点地区：</strong>{brand.regions}</p>
+  </section>
+
+  <section aria-labelledby="plans">
+    <h2 id="plans">4. 套餐资料</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>套餐名称</th>
+            <th>周期</th>
+            <th>月付</th>
+            <th>年付</th>
+            <th>一次性</th>
+            <th>流量</th>
+            <th>倍率</th>
+            <th>备注</th>
+          </tr>
+        </thead>
+        <tbody>
+          {brand.plans.map((p) => (
+            <tr>
+              <th scope="row">{p.name}</th>
+              <td>{p.cycles}</td>
+              <td>{p.monthlyPrice}</td>
+              <td>{p.annualPrice}</td>
+              <td>{p.oneTimePrice}</td>
+              <td>{p.traffic}</td>
+              <td>{p.multiplier}</td>
+              <td>{p.note}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    {brand.conflicts.length > 0 && (
+      <div class="wiki-notice">
+        <strong>多来源口径冲突与待核实提示：</strong>
+        <ul>
+          {brand.conflicts.map((c) => (
+            <li><strong>[{c.status}] {c.field}：</strong>{c.sourceA} ｜ {c.sourceB}</li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </section>
+
+  <section aria-labelledby="protocols">
+    <h2 id="protocols">5. 协议支持与客户端兼容</h2>
+    <p><strong>支持协议：</strong>{brand.protocols.join('、')}</p>
+    <p><strong>客户端兼容：</strong>{brand.clients.join('、')}</p>
+  </section>
+
+  <section aria-labelledby="entry">
+    <h2 id="entry">6. 注册入口与核验记录</h2>
+    <p>
+      <a class="brand-cta-link" href={brand.registerUrl} target="_blank" rel="sponsored nofollow noopener">
+        前往 {brand.name} 官方注册入口
+      </a>
+    </p>
+    <p style="font-size:0.86rem;color:var(--text-secondary);">
+      入口状态：{brand.verificationStatus} ｜ 最近资料更新：{brand.updatedAt}。下单前请在官网实时结算页确认最终金额、流量与退款条款。
+    </p>
+  </section>
+</WikiLayout>

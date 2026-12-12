@@ -1,0 +1,47 @@
+---
+import WikiLayout from '@/layouts/WikiLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('wiki');
+  return entries.map((entry) => {
+    const [category, ...rest] = entry.id.replace(/\.md$/, '').split('/');
+    return {
+      params: { category, slug: rest.join('/') },
+      props: { entry, allEntries: entries },
+    };
+  });
+}
+
+const { entry, allEntries } = Astro.props;
+const { Content, headings } = await render(entry);
+const { data } = entry;
+const related = allEntries.filter((e) => data.relatedSlugs.includes(e.id.replace(/\.md$/, '')));
+---
+<WikiLayout
+  title={data.title}
+  h1={data.h1}
+  description={data.description}
+  categoryLabel={data.categoryLabel}
+  updatedAt={data.updatedAt}
+  sourceType={data.sourceType}
+  summary={data.summary}
+  headings={headings}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: data.categoryLabel, url: `/${data.category}/` },
+    { name: data.h1, url: `/${entry.id.replace(/\.md$/, '')}/` },
+  ]}
+  faq={data.faq}
+  sources={data.sources}
+  relatedLinks={related.map((r) => ({ href: `/${r.id.replace(/\.md$/, '')}/`, label: r.data.h1 }))}
+  extraTitle="词条信息"
+  extraItems={[
+    { dt: '所属栏目', dd: data.categoryLabel },
+    { dt: '核心关键词', dd: data.keyword },
+    { dt: '资料性质', dd: data.sourceType },
+    { dt: '最后更新', dd: data.updatedAt },
+  ]}
+>
+  <Content />
+</WikiLayout>

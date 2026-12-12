@@ -1,0 +1,282 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import LeftNavRail from '@/components/LeftNavRail.astro';
+import RightBrandRail from '@/components/RightBrandRail.astro';
+import { getCollection } from 'astro:content';
+import { BRANDS, FEATURED_BRAND } from '@/data/brands';
+
+const allArticles = await getCollection('wiki');
+const byCategory = (cat: string) => allArticles.filter((a) => a.data.category === cat);
+const articleUrl = (entry: (typeof allArticles)[number]) => `/${entry.id.replace(/\.md$/, '')}/`;
+
+const lines = byCategory('lines');
+const protocols = byCategory('protocols');
+const guides = byCategory('guides');
+const recent = [...allArticles].slice(0, 8);
+
+const tocItems = [
+  { slug: 'sec-hero', text: '1. 年度机场推荐概览' },
+  { slug: 'sec-edgenova', text: '2. 边缘节点重点推荐' },
+  { slug: 'sec-brands', text: '3. 12 家机场品牌目录' },
+  { slug: 'sec-compare', text: '4. 机场套餐价格对比' },
+  { slug: 'sec-deep', text: '5. 机场品牌深度介绍' },
+  { slug: 'sec-choose', text: '6. 如何选择机场' },
+  { slug: 'sec-lines', text: '7. 线路和节点知识' },
+  { slug: 'sec-clients', text: '8. 客户端教程' },
+  { slug: 'sec-faq', text: '9. 常见问题' },
+  { slug: 'sec-recent', text: '10. 最新文章' },
+];
+
+const homeFaqs = [
+  {
+    q: '2026–2027 年选择机场应该优先看什么？',
+    a: '建议按「客户端兼容性 → 常用节点地区 → 流量倍率与月付成本 → 线路架构与冗余入口 → 退款条款」顺序核对，首次购买优先月付或体验小包测试。',
+  },
+  {
+    q: '为什么全站只将边缘节点（EdgeNova）作为唯一重点推荐？',
+    a: '边缘节点是本站唯一主推品牌，公开资料覆盖 ¥15 体验月付、¥22 标准月付、限时年付及 1x 倍率不限时流量包。其余 11 家品牌均按原始目录顺序中性收录，不设第二、第三主推位。',
+  },
+  {
+    q: '套餐对比表中的“待核实”或双口径记录代表什么？',
+    a: '表示该字段在不同参考站存在口径差异，或需要登录品牌官方商店页后才能查看实时细分档位，本站不虚构或擅自合并价格。',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: homeFaqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+<BaseLayout
+  title="2026–2027机场推荐指南｜AirportLab 机场推荐博客"
+  description="AirportLab整理2026–2027机场推荐资料，涵盖边缘节点重点推荐、12家机场品牌目录、套餐价格对比、线路节点知识与客户端使用教程。"
+  updatedAt="2026-12-12"
+  structuredData={faqSchema}
+>
+  <div class="portal-layout">
+    <LeftNavRail tocItems={tocItems} />
+
+    <article class="portal-main" data-pagefind-body>
+      <section id="sec-hero" class="editorial-hero portal-section">
+        <div class="editorial-kicker">AIRPORTLAB // 2026–2027 机场推荐门户</div>
+        <h1>2026–2027机场推荐指南</h1>
+        <p class="editorial-subtitle">机场品牌介绍、套餐价格对比、节点线路知识与使用指南。</p>
+        <p>
+          AirportLab整理2026–2027机场推荐资料，涵盖机场品牌、套餐计费、线路类型、节点地区和客户端使用方法，帮助用户了解不同机场服务的配置和选择依据。
+        </p>
+        <div class="wiki-meta" style="margin-bottom:0;">
+          <span>主推品牌：边缘节点 EdgeNova</span>
+          <span>品牌目录：12 家</span>
+          <span>专题指南：{allArticles.length} 篇</span>
+          <span>资料更新：2026-12-12</span>
+        </div>
+        <div class="editorial-actions">
+          <a class="btn-primary-plain" href="#sec-edgenova">查看主推：边缘节点</a>
+          <a class="btn-secondary-plain" href="#sec-compare">进入套餐价格对比</a>
+          <a class="btn-secondary-plain" href="#sec-brands">浏览 12 家品牌目录</a>
+        </div>
+      </section>
+
+      <details class="wiki-toc-mobile">
+        <summary>展开本页章节目录（{tocItems.length} 节）</summary>
+        <ol class="wiki-toc-list" style="margin-top:8px;">
+          {tocItems.map((item) => (
+            <li><a href={`#${item.slug}`}>{item.text}</a></li>
+          ))}
+        </ol>
+      </details>
+
+      <section id="sec-edgenova" class="featured-edgenova-box portal-section" aria-labelledby="edgenova-title">
+        <div class="brand-row-head">
+          <img class="brand-logo-sm" src={FEATURED_BRAND.logo} alt="边缘节点 EdgeNova Logo" width="36" height="36" />
+          <div>
+            <h2 id="edgenova-title" style="margin:0;border:none;padding:0;">二、全站唯一重点推荐：边缘节点（EdgeNova）</h2>
+            <span class="brand-tag">唯一主推品牌 · 2026-12-12 核对</span>
+          </div>
+        </div>
+        <p>边缘节点（EdgeNova）作为 AirportLab 全站唯一主推品牌，公开资料涵盖低门槛体验月付、常规标准梯度、限时年付以及不限时流量包，标注全线 IPLC 专线与 1x 倍率，兼容主流通用客户端且不限同时在线设备数。</p>
+        <div class="featured-edgenova-specs">
+          <div class="featured-spec-item"><strong>线路架构</strong>{FEATURED_BRAND.lineInfo}</div>
+          <div class="featured-spec-item"><strong>套餐与价格</strong>月付 ¥15（50GB体验）/ ¥22（120GB标准）起；限时年付 ¥98（参考站另录 ¥89）；另有不限时包</div>
+          <div class="featured-spec-item"><strong>流量倍率</strong>{FEATURED_BRAND.multiplier}</div>
+          <div class="featured-spec-item"><strong>客户端与设备</strong>{FEATURED_BRAND.clients.join('、')} · {FEATURED_BRAND.deviceLimit}</div>
+        </div>
+        <div class="table-scroll" style="margin-bottom:10px;">
+          <table>
+            <thead>
+              <tr><th>套餐名称</th><th>周期</th><th>月付</th><th>年付</th><th>一次性</th><th>流量</th><th>倍率</th></tr>
+            </thead>
+            <tbody>
+              {FEATURED_BRAND.plans.map((p) => (
+                <tr>
+                  <td><strong>{p.name}</strong></td>
+                  <td>{p.cycles}</td>
+                  <td>{p.monthlyPrice}</td>
+                  <td>{p.annualPrice}</td>
+                  <td>{p.oneTimePrice}</td>
+                  <td>{p.traffic}</td>
+                  <td>{p.multiplier}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div class="editorial-actions">
+          <a class="btn-primary-plain" href={FEATURED_BRAND.registerUrl} target="_blank" rel="sponsored nofollow noopener">前往边缘节点官方注册</a>
+          <a class="btn-secondary-plain" href={`/brands/${FEATURED_BRAND.slug}/`}>查看边缘节点套餐详情与冲突说明</a>
+        </div>
+      </section>
+
+      <section id="sec-brands" class="portal-section" aria-labelledby="brands-title">
+        <h2 id="brands-title">三、12 家机场品牌目录</h2>
+        <p>按指定目录顺序展示 12 家品牌（仅边缘节点为唯一主推，其余 11 家为中性资料档案，顺序不代表性能排名）。悬停条目可突出查看摘要。</p>
+        <div class="brand-directory-list">
+          {BRANDS.map((b) => (
+            <div class:list={['brand-dir-item', { 'is-featured': b.isFeatured }]}>
+              <div class="brand-dir-top">
+                <div class="brand-dir-id">
+                  <span style="font-size:0.84rem;color:var(--text-secondary);font-variant-numeric:tabular-nums;">#{String(b.order).padStart(2, '0')}</span>
+                  <img src={b.logo} alt={`${b.name} Logo`} width="26" height="26" style="object-fit:contain;" loading="lazy" />
+                  <a class="brand-dir-name" href={`/brands/${b.slug}/`}>{b.name}（{b.englishName}）</a>
+                  {b.isFeatured && <span class="brand-tag">唯一主推</span>}
+                </div>
+                <div class="brand-dir-meta">
+                  <span>{b.monthlyPriceSummary.split('（')[0]}</span>
+                  <span>{b.protocols.join(' / ')}</span>
+                  <a href={`/brands/${b.slug}/`}>详情</a>
+                  <a href={b.registerUrl} target="_blank" rel="sponsored nofollow noopener">注册入口</a>
+                </div>
+              </div>
+              <p class="brand-dir-summary">线路：{b.lineInfo} ｜ 流量：{b.trafficSummary} ｜ 倍率：{b.multiplier}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="sec-compare" class="portal-section" aria-labelledby="compare-title">
+        <h2 id="compare-title">四、机场套餐价格对比</h2>
+        <p>以下数据整理自品牌档案与参考资料，缺失细分档位已标为待核实，下单请以官网实时结算页为准。</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>品牌</th>
+                <th>代表套餐</th>
+                <th>月付价格</th>
+                <th>年付价格</th>
+                <th>流量额度</th>
+                <th>倍率</th>
+                <th>套餐周期</th>
+                <th>资料状态</th>
+              </tr>
+            </thead>
+            <tbody>
+              {BRANDS.map((b) => (
+                <tr>
+                  <td><a href={`/brands/${b.slug}/`}><strong>{b.name}</strong></a></td>
+                  <td>{b.plans[0]?.name ?? '标准月付'}</td>
+                  <td>{b.monthlyPriceSummary}</td>
+                  <td>{b.annualPriceSummary}</td>
+                  <td>{b.trafficSummary}</td>
+                  <td>{b.multiplier}</td>
+                  <td>{b.cyclesSummary}</td>
+                  <td>{b.conflicts.length > 0 ? '含口径差异/待核实' : '参考资料已核对'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="sec-deep" class="portal-section" aria-labelledby="deep-title">
+        <h2 id="deep-title">五、机场品牌深度介绍</h2>
+        <p>不同品牌的计费重心与限制各有差异，建议结合以下核心特征进入对应品牌档案页核对：</p>
+        <ul>
+          <li><strong>唯一重点推荐 — <a href="/brands/edgenova/">边缘节点 EdgeNova</a></strong>：全线标注 IPLC 与 1x 倍率，同时覆盖 ¥15 体验月付、¥22 标准月付、限时年付及不限时流量包，兼容主流通用客户端且不限设备数（注意 AI 访问避开香港节点）。</li>
+          <li><strong>大流量与梯度方案</strong>：<a href="/brands/jilianyun/">极连云</a>（100GB–1TB 月付，明确不退款）、<a href="/brands/guangnianti/">光年梯</a>（支持 VLESS / Hysteria 2 与独享私人专线）、<a href="/brands/speedworld/">速界</a>（含 ¥15 单月试用与主机场景）、<a href="/brands/dalaoyun/">大佬云</a>（含多终端共享与不限时包）。</li>
+          <li><strong>¥15–¥16.8 低门槛月付及折扣方案</strong>：<a href="/brands/kuaili/">快狸</a>（¥15 月狸小包，iOS 支持待面板核实）、<a href="/brands/kexinyun/">可信云</a>（¥15 月付小包与阶梯折扣）、<a href="/brands/yunjiexian/">云界线</a>、<a href="/brands/huanqiuti/">环球梯</a>、<a href="/brands/shandianshu/">闪电鼠</a>、<a href="/brands/liulianyun/">榴莲云</a>（保留 HTTP 入口）、<a href="/brands/shenxingjiasu/">神行加速</a>。</li>
+        </ul>
+      </section>
+
+      <section id="sec-choose" class="portal-section" aria-labelledby="choose-title">
+        <h2 id="choose-title">六、如何选择机场</h2>
+        <p>选择机场推荐候选时，应综合评估套餐价格、流量额度、流量倍率、线路类型、节点地区、客户端兼容、设备限制、有效期与服务条款：</p>
+        <div class="wiki-index-grid">
+          <div class="wiki-index-box">
+            <h3>新手选购与核对</h3>
+            <ul>
+              {guides.slice(0, 4).map((g) => (
+                <li><a href={articleUrl(g)}>{g.data.h1}</a></li>
+              ))}
+            </ul>
+          </div>
+          <div class="wiki-index-box">
+            <h3>套餐计费与风险识别</h3>
+            <ul>
+              <li><a href="/plans/monthly-quarterly-annual/">月付、季付和年付套餐有什么区别</a></li>
+              <li><a href="/plans/traffic-multiplier/">机场流量倍率是什么（1x/2x 计算）</a></li>
+              <li><a href="/plans/onetime-vs-recurring/">一次性流量包与周期套餐区别</a></li>
+              <li><a href="/guides/verify-service-reliability/">如何判断机场服务信息是否可靠</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="sec-lines" class="portal-section" aria-labelledby="lines-title">
+        <h2 id="lines-title">七、线路和节点知识</h2>
+        <p>以下技术解释文章作为选型辅助参考，帮助读懂商家页面中的专线与路由术语（<a href="/lines/">查看全部线路词条</a>）：</p>
+        <ul>
+          {lines.map((item) => (
+            <li><a href={articleUrl(item)}>{item.data.h1}</a> — {item.data.summary}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="sec-clients" class="portal-section" aria-labelledby="clients-title">
+        <h2 id="clients-title">八、协议与客户端教程</h2>
+        <p>了解常见加密协议兼容要求，以及主流桌面与移动端客户端的基础配置和排障步骤（<a href="/protocols/">查看全部协议与客户端词条</a>）：</p>
+        <ul>
+          {protocols.map((item) => (
+            <li><a href={articleUrl(item)}>{item.data.h1}</a> — {item.data.summary}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="sec-faq" class="wiki-faq portal-section" aria-labelledby="faq-title">
+        <h2 id="faq-title">九、常见问题（FAQ）</h2>
+        {homeFaqs.map((f, idx) => (
+          <details open={idx === 0}>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+        <p style="margin-top:10px;"><a href="/faq/">查看全站常见问题汇编 →</a></p>
+      </section>
+
+      <section id="sec-recent" class="portal-section" aria-labelledby="recent-title">
+        <h2 id="recent-title">十、最新文章</h2>
+        <ul>
+          {recent.map((item) => (
+            <li>
+              <time datetime={item.data.updatedAt}>{item.data.updatedAt}</time> — [{item.data.categoryLabel}] <a href={articleUrl(item)}>{item.data.h1}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </article>
+
+    <RightBrandRail
+      relatedLinks={[
+        { href: '/guides/how-to-read-airport-info/', label: '2026–2027 机场推荐资料阅读方法' },
+        { href: '/guides/what-to-check-before-buying/', label: '付款前六项必查清单' },
+        { href: '/guides/peak-hour-speed-changes/', label: '晚高峰速度变化原因分析' },
+        { href: '/basics/airport-vs-vpn-vs-proxy/', label: '机场、VPN 与代理软件区别' },
+      ]}
+    />
+  </div>
+</BaseLayout>

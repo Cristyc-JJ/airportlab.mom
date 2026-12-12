@@ -1,0 +1,29 @@
+{
+  "baseUrl": "http://127.0.0.1:55106",
+  "widths": [
+    320,
+    360,
+    375,
+    390,
+    414,
+    768,
+    1024,
+    1280,
+    1440,
+    1920
+  ],
+  "routes": [
+    "/",
+    "/basics/",
+    "/lines/iplc/",
+    "/plans/traffic-multiplier/",
+    "/protocols/vless/",
+    "/guides/how-to-read-airport-info/",
+    "/brands/",
+    "/brands/edgenova/",
+    "/faq/",
+    "/search/"
+  ],
+  "issues": [],
+  "checked": 100
+}

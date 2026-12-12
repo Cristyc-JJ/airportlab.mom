@@ -1,0 +1,22 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="关于 AirportLab 机场推荐博客"
+  description="介绍 AirportLab 的定位、纯文字百科编辑原则、资料来源优先级与不虚构实测的承诺。"
+  updatedAt="2026-12-12"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '关于本站', url: '/about/' }]}
+>
+  <article data-pagefind-body>
+    <h1>关于 AirportLab（机场推荐博客）</h1>
+    <div class="wiki-lead">
+      AirportLab（airportlab.mom）是一个纯文字、百科式的中文机场知识科普站点，专注梳理机场服务概念、跨境线路原理、计费倍率、代理协议与客户端配置知识。
+    </div>
+    <h2>1. 站点原则</h2>
+    <ul>
+      <li><strong>不做排行榜与商业广告墙</strong>：仅将边缘节点（EdgeNova）列为唯一重点介绍品牌，其余 11 家品牌采用中性文字档案展示。</li>
+      <li><strong>不虚构测速与运营年限</strong>：没有在相同环境下可复现的实测数据前，绝不把商家宣传或第三方截图写成“本站实测”。</li>
+      <li><strong>保留来源冲突</strong>：当不同参考资料中的价格、流量或协议出现不一致时，保留原始记录并标注冲突状态。</li>
+    </ul>
+  </article>
+</BaseLayout>

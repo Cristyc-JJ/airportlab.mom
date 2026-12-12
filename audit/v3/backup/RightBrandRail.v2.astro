@@ -1,0 +1,87 @@
+---
+import { BRANDS, FEATURED_BRAND } from '@/data/brands';
+
+interface RelatedLink {
+  href: string;
+  label: string;
+}
+
+interface Props {
+  relatedLinks?: RelatedLink[];
+  extraTitle?: string;
+  extraItems?: Array<{ dt: string; dd: string }>;
+}
+
+const { relatedLinks = [], extraTitle, extraItems = [] } = Astro.props;
+---
+<aside class="portal-right-rail" aria-label="机场推荐与品牌信息侧边栏">
+  <div class="wiki-infobox is-featured-rail">
+    <h3>重点推荐：边缘节点</h3>
+    <div class="brand-row-head" style="margin-bottom:8px;">
+      <img class="brand-logo-sm" src={FEATURED_BRAND.logo} alt="边缘节点 Logo" width="36" height="36" />
+      <div>
+        <strong>{FEATURED_BRAND.name}</strong>
+        <div style="font-size:0.78rem;color:var(--text-secondary);">{FEATURED_BRAND.englishName} · 唯一主推</div>
+      </div>
+    </div>
+    <p style="font-size:0.82rem;margin-bottom:8px;">全线 IPLC 1x 倍率，不限设备数，提供 ¥15 体验月付、¥22 标准月付及不限时流量包。</p>
+    <dl>
+      <dt>套餐信息</dt>
+      <dd>月付 ¥15（50GB体验）/ ¥22（120GB标准）起；限时年付 ¥98（另录 ¥89）；提供 1x 倍率不限时流量包</dd>
+      <dt>线路介绍</dt>
+      <dd>全线 IPLC 专线 · 1x 倍率 · 不限同时在线设备</dd>
+    </dl>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+      <a class="btn-primary-plain" style="padding:5px 10px;font-size:0.82rem;" href={FEATURED_BRAND.registerUrl} target="_blank" rel="sponsored nofollow noopener">官方注册入口</a>
+      <a class="btn-secondary-plain" style="padding:5px 10px;font-size:0.82rem;" href={`/brands/${FEATURED_BRAND.slug}/`}>套餐详情</a>
+    </div>
+  </div>
+
+  {extraTitle && extraItems.length > 0 && (
+    <div class="wiki-infobox">
+      <h3>{extraTitle}</h3>
+      <dl>
+        {extraItems.map((it) => (
+          <>
+            <dt>{it.dt}</dt>
+            <dd>{it.dd}</dd>
+          </>
+        ))}
+      </dl>
+    </div>
+  )}
+
+  {relatedLinks.length > 0 && (
+    <div class="wiki-infobox">
+      <h3>相关文章</h3>
+      <ul style="margin:0;padding-left:1.1rem;">
+        {relatedLinks.map((r) => (
+          <li><a href={r.href}>{r.label}</a></li>
+        ))}
+      </ul>
+    </div>
+  )}
+
+  <div class="wiki-infobox">
+    <h3>12 家机场目录</h3>
+    <ol style="margin:0;padding-left:1.25rem;font-size:0.83rem;">
+      {BRANDS.map((b) => (
+        <li>
+          <a href={`/brands/${b.slug}/`}>{b.name}</a>
+          <span style="color:var(--text-secondary);">（{b.monthlyPriceSummary.split('（')[0]}）</span>
+        </li>
+      ))}
+    </ol>
+    <p style="margin:8px 0 0;font-size:0.82rem;"><a href="/brands/">查看全部品牌资料与对比 →</a></p>
+  </div>
+
+  <div class="wiki-infobox">
+    <h3>机场选购指南</h3>
+    <ul style="margin:0;padding-left:1.1rem;font-size:0.83rem;">
+      <li><a href="/guides/how-to-read-airport-info/">2026–2027 机场资料阅读方法</a></li>
+      <li><a href="/guides/what-to-check-before-buying/">付款前六项必查清单</a></li>
+      <li><a href="/guides/how-to-compare-plan-prices/">机场套餐价格比较方法</a></li>
+      <li><a href="/plans/traffic-multiplier/">流量倍率计算说明</a></li>
+    </ul>
+  </div>
+</aside>

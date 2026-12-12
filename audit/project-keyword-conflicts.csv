@@ -1,0 +1,11 @@
+keyword,existing_sites_targeting,conflict_risk,airportlab_strategy,airportlab_target_url
+2026–2027机场推荐,airportpro.pro|jichangvalue.blog|tizipro.top|2027jichangtuijian.blog|jichang-tuijian.co,HIGH,转为「百科知识总目录与选购知识指南」意图，不做商业榜单页,/,
+机场推荐排行榜,tizipro.top|jichangfan.blog|jichangmax.cc|jichang-tuijian.co,HIGH,AirportLab 明确不做排行榜，改为「资料核对方法」科普, /guides/how-to-read-airport-info/
+机场是什么|机场是什么意思|机场服务是什么,少量站内FAQ提及，缺少独立百科词条,LOW,独立百科词条承接基础定义与工作原理,/basics/what-is-airport/
+机场和VPN有什么区别,jichang-tuijian.co|airportpro.pro|vpnrank.blog,MEDIUM,从协议栈、客户端与信任边界百科角度重写，不复用任何段落,/basics/airport-vs-vpn-vs-proxy/
+IPLC线路是什么|IEPL线路是什么|IPLC和IEPL区别,airportpro.pro|jiedianlab.cc|jichang-tuijian.co,MEDIUM,拆分为三篇独立技术百科（定义/架构/对比/局限），附章节编号与参考资料,/lines/iplc/
+BGP是什么|CN2 GIA是什么,jiedianlab.cc|airportpro.pro,LOW,从自治系统路由与电信骨干网技术原理切入,/lines/bgp/
+机场流量倍率是什么|机场流量怎么算,airportpro.pro|jichang-tuijian.co,MEDIUM,独立计费词条，重点讲解系数扣减公式与上下行统计,/plans/traffic-multiplier/
+Shadowsocks|VMess|VLESS|Trojan|Hysteria 2是什么,分散在测评页,LOW,建立 5 篇独立协议技术百科词条，系统说明加密/传输/TLS特征,/protocols/vless/
+Clash与Mihomo有什么区别,clashtizi.mom|jichang-tuijian.co,MEDIUM,侧重内核演进与配置语法兼容性对比,/protocols/clash-vs-mihomo/
+边缘节点等12家品牌名称,10个可访问站均收录,HIGH,以中性文字档案页 `/brands/{slug}/` 收录，仅边缘节点设唯一重点介绍，无排行标签,/brands/

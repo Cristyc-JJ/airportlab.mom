@@ -1,0 +1,163 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import LeftNavRail from '@/components/LeftNavRail.astro';
+import RightBrandRail from '@/components/RightBrandRail.astro';
+
+interface HeadingItem {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface SourceRef {
+  label: string;
+  url?: string;
+  note: string;
+}
+
+interface RelatedLink {
+  href: string;
+  label: string;
+}
+
+interface Props {
+  title: string;
+  h1: string;
+  description: string;
+  categoryLabel: string;
+  updatedAt: string;
+  sourceType: string;
+  summary: string;
+  headings: HeadingItem[];
+  breadcrumbs: Array<{ name: string; url: string }>;
+  faq?: Array<{ q: string; a: string }>;
+  sources?: SourceRef[];
+  relatedLinks?: RelatedLink[];
+  extraTitle?: string;
+  extraItems?: Array<{ dt: string; dd: string }>;
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  h1,
+  description,
+  categoryLabel,
+  updatedAt,
+  sourceType,
+  summary,
+  headings,
+  breadcrumbs,
+  faq = [],
+  sources = [],
+  relatedLinks = [],
+  extraTitle,
+  extraItems = [],
+  structuredData,
+} = Astro.props;
+
+const tocItems = [
+  ...headings.filter((h) => h.depth <= 3),
+  ...(faq.length > 0 ? [{ depth: 2, slug: 'faq', text: '常见问题' }] : []),
+  ...(sources.length > 0 ? [{ depth: 2, slug: 'references', text: '参考资料' }] : []),
+];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: h1,
+  description,
+  inLanguage: 'zh-CN',
+  dateModified: `${updatedAt}T00:00:00+08:00`,
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).toString(),
+  author: { '@type': 'Organization', name: 'AirportLab 编辑组' },
+  publisher: { '@id': `${Astro.site}#organization` },
+};
+
+const schemas: Record<string, unknown>[] = [articleSchema];
+if (faq.length > 0) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  });
+}
+if (structuredData) {
+  schemas.push(...(Array.isArray(structuredData) ? structuredData : [structuredData]));
+}
+---
+<BaseLayout
+  title={title}
+  description={description}
+  breadcrumbs={breadcrumbs}
+  article={true}
+  updatedAt={updatedAt}
+  structuredData={schemas}
+>
+  <div class="portal-layout">
+    <LeftNavRail tocItems={tocItems} />
+
+    <article class="portal-main" data-pagefind-body>
+      <h1>{h1}</h1>
+      <div class="wiki-meta">
+        <span>栏目：{categoryLabel}</span>
+        <span>性质：{sourceType}</span>
+        <span>更新：<time datetime={updatedAt}>{updatedAt}</time></span>
+      </div>
+
+      <div class="wiki-lead">{summary}</div>
+
+      {tocItems.length > 0 && (
+        <details class="wiki-toc-mobile">
+          <summary>展开本文目录（{tocItems.length} 节）</summary>
+          <ol class="wiki-toc-list" style="margin-top: 8px;">
+            {tocItems.map((item) => (
+              <li style={item.depth === 3 ? 'padding-left: 12px;' : undefined}>
+                <a href={`#${item.slug}`}>{item.text}</a>
+              </li>
+            ))}
+          </ol>
+        </details>
+      )}
+
+      <slot />
+
+      {faq.length > 0 && (
+        <section class="wiki-faq" aria-labelledby="faq">
+          <h2 id="faq">常见问题</h2>
+          {faq.map((item, idx) => (
+            <details open={idx === 0}>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </section>
+      )}
+
+      {sources.length > 0 && (
+        <section class="wiki-refs" aria-labelledby="references">
+          <h2 id="references">参考资料与信息来源</h2>
+          <ol>
+            {sources.map((src) => (
+              <li>
+                <strong>{src.label}</strong>
+                {src.url ? (
+                  <>
+                    ：<a href={src.url} target="_blank" rel="nofollow noopener">{src.url}</a>
+                  </>
+                ) : null}
+                <span> — {src.note}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+    </article>
+
+    <RightBrandRail relatedLinks={relatedLinks} extraTitle={extraTitle} extraItems={extraItems} />
+  </div>
+</BaseLayout>

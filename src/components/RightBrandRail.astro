@@ -1,0 +1,136 @@
+---
+import { BRANDS, FEATURED_BRAND } from '@/data/brands';
+import { getCollection } from 'astro:content';
+
+interface RelatedLink {
+  href: string;
+  label: string;
+}
+
+interface Props {
+  relatedLinks?: RelatedLink[];
+  extraTitle?: string;
+  extraItems?: Array<{ dt: string; dd: string }>;
+}
+
+const { relatedLinks = [], extraTitle, extraItems = [] } = Astro.props;
+const latestArticles = (await getCollection('wiki')).slice(0, 5);
+---
+<aside class="portal-right-rail" tabindex="0" aria-label="机场品牌推广与资料侧边栏">
+  <details class="mobile-rail-box" open>
+    <summary class="mobile-rail-summary">展开：边缘节点重点推荐与 12 家机场目录</summary>
+
+    <!-- 第一模块：边缘节点唯一重点推荐 -->
+    <div class="wiki-infobox is-featured-rail">
+      <h3>1. 唯一重点推荐：边缘节点</h3>
+      <div class="brand-row-head" style="margin-bottom:8px;">
+        <img class="brand-logo-sm" src={FEATURED_BRAND.logo} alt="边缘节点 EdgeNova Logo" width="36" height="36" />
+        <div>
+          <strong>{FEATURED_BRAND.name}</strong>
+          <div style="font-size:0.78rem;color:var(--text-secondary);">{FEATURED_BRAND.englishName} · 全站唯一主推</div>
+        </div>
+      </div>
+      <p style="font-size:0.82rem;margin-bottom:8px;">全线 IPLC 专线与 1x 倍率，不限同时在线设备数，覆盖体验月付、标准月付、限时年付及不限时流量包。</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <a class="btn-primary-plain" style="padding:5px 10px;font-size:0.82rem;" href={FEATURED_BRAND.registerUrl} target="_blank" rel="sponsored nofollow noopener">官方注册入口</a>
+        <a class="btn-secondary-plain" style="padding:5px 10px;font-size:0.82rem;" href={`/brands/${FEATURED_BRAND.slug}/`}>品牌档案</a>
+      </div>
+    </div>
+
+    <!-- 第二模块：边缘节点套餐资料 -->
+    <div class="wiki-infobox">
+      <h3>2. 边缘节点套餐资料</h3>
+      <dl>
+        <dt>月付套餐</dt>
+        <dd>¥15（50GB 体验小包）/ ¥22（120GB 标准）起</dd>
+        <dt>年付套餐（含历史口径记录）</dt>
+        <dd>¥98/年（45GB/月，历史记录曾见 ¥89）</dd>
+        <dt>不限时与倍率</dt>
+        <dd>100GB/450GB 不限时包（另录 200GB）；全节点 1x 倍率、不限设备</dd>
+      </dl>
+      <p style="margin:8px 0 0;font-size:0.82rem;"><a href="/brands/edgenova/">核对边缘节点完整套餐表与冲突记录 →</a></p>
+    </div>
+
+    {extraTitle && extraItems.length > 0 && (
+      <div class="wiki-infobox">
+        <h3>{extraTitle}</h3>
+        <dl>
+          {extraItems.map((it) => (
+            <>
+              <dt>{it.dt}</dt>
+              <dd>{it.dd}</dd>
+            </>
+          ))}
+        </dl>
+      </div>
+    )}
+
+    <!-- 第三模块：12 家机场品牌快速目录（可展开/收起） -->
+    <div class="wiki-infobox">
+      <details open>
+        <summary style="cursor:pointer;font-weight:700;font-size:0.92rem;margin-bottom:6px;">3. 12 家机场品牌快速目录</summary>
+        <ol style="margin:6px 0 0;padding-left:1.3rem;font-size:0.82rem;">
+          {BRANDS.map((b) => (
+            <li>
+              <a href={`/brands/${b.slug}/`}>{b.name}</a>
+              <span style="color:var(--text-secondary);"> — {b.monthlyPriceSummary.split('（')[0]}</span>
+            </li>
+          ))}
+        </ol>
+        <p style="margin:8px 0 0;font-size:0.82rem;"><a href="/brands/">进入 12 家品牌总索引 →</a></p>
+      </details>
+    </div>
+
+    <!-- 第四模块：相关文章 -->
+    {relatedLinks.length > 0 && (
+      <div class="wiki-infobox">
+        <h3>4. 相关文章</h3>
+        <ul style="margin:0;padding-left:1.1rem;font-size:0.82rem;">
+          {relatedLinks.map((r) => (
+            <li><a href={r.href}>{r.label}</a></li>
+          ))}
+        </ul>
+      </div>
+    )}
+
+    <!-- 第五模块：机场选购指南 -->
+    <div class="wiki-infobox">
+      <h3>5. 机场选购指南</h3>
+      <ul style="margin:0;padding-left:1.1rem;font-size:0.82rem;">
+        <li><a href="/guides/how-to-read-airport-info/">2026–2027 机场资料阅读方法</a></li>
+        <li><a href="/guides/what-to-check-before-buying/">付款前六项必查清单</a></li>
+        <li><a href="/guides/how-to-compare-plan-prices/">机场套餐价格比较方法</a></li>
+        <li><a href="/plans/traffic-multiplier/">流量倍率计算说明</a></li>
+      </ul>
+    </div>
+
+    <!-- 第六模块：最新文章 -->
+    <div class="wiki-infobox">
+      <h3>6. 最新文章</h3>
+      <ul style="margin:0;padding-left:1.1rem;font-size:0.82rem;">
+        {latestArticles.map((art) => (
+          <li><a href={`/${art.id.replace(/\.md$/, '')}/`}>{art.data.h1}</a></li>
+        ))}
+      </ul>
+    </div>
+  </details>
+</aside>
+
+<script is:inline>
+  (() => {
+    const box = document.querySelector('.mobile-rail-box');
+    if (!box) return;
+    const sync = () => {
+      if (window.innerWidth < 768) {
+        if (!box.dataset.userToggled) box.removeAttribute('open');
+      } else {
+        box.setAttribute('open', '');
+      }
+    };
+    box.addEventListener('toggle', () => {
+      if (window.innerWidth < 768) box.dataset.userToggled = 'true';
+    });
+    sync();
+    window.addEventListener('resize', sync);
+  })();
+</script>

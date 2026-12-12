@@ -1,0 +1,39 @@
+keyword,search_intent,category,target_url,priority,content_status,overlap_check
+2026–2027机场推荐,核心百科指南与知识总目录,核心词,/,P0,PUBLISHED,PASS_UNIQUE_H1_INTENT
+机场推荐|机场推荐指南|机场推荐博客,机场知识体系入口,核心词,/,P0,PUBLISHED,PASS
+机场是什么|机场是什么意思|机场服务是什么,基础概念定义,机场基础,/basics/what-is-airport/,P0,PUBLISHED,PASS_NO_DUP
+机场和VPN有什么区别|机场和代理软件有什么区别,服务形态对比,机场基础,/basics/airport-vs-vpn-vs-proxy/,P0,PUBLISHED,PASS_NO_DUP
+机场节点是什么,节点与出口IP关系,机场基础,/basics/what-is-airport-node/,P1,PUBLISHED,PASS_NO_DUP
+机场订阅是什么意思,订阅结构与安全,机场基础,/basics/what-is-airport-subscription/,P1,PUBLISHED,PASS_NO_DUP
+机场节点地区怎么选,地区延迟与AI限制,机场基础,/basics/node-regions-explained/,P1,PUBLISHED,PASS_NO_DUP
+IPLC机场是什么意思,IPLC专线原理,线路与节点,/lines/iplc/,P0,PUBLISHED,PASS_NO_DUP
+IEPL机场是什么意思,IEPL以太网专线,线路与节点,/lines/iepl/,P0,PUBLISHED,PASS_NO_DUP
+IPLC和IEPL区别,专线技术层级对比,线路与节点,/lines/iplc-vs-iepl/,P0,PUBLISHED,PASS_NO_DUP
+BGP机场是什么,多线BGP路由原理,线路与节点,/lines/bgp/,P1,PUBLISHED,PASS_NO_DUP
+CN2 GIA是什么,电信精品网线路,线路与节点,/lines/cn2-gia/,P1,PUBLISHED,PASS_NO_DUP
+中转机场是什么意思|直连机场是什么意思,转发与直连对比,线路与节点,/lines/transit-vs-direct/,P1,PUBLISHED,PASS_NO_DUP
+机场倍率是什么意思|机场倍率计算,倍率系数扣流规则,套餐与计费,/plans/traffic-multiplier/,P0,PUBLISHED,PASS_NO_DUP
+机场流量怎么算,实际每GB单价计算,套餐与计费,/plans/how-to-calculate-traffic/,P0,PUBLISHED,PASS_NO_DUP
+机场月付是什么意思|机场年付套餐怎么选,计费周期与倒挂,套餐与计费,/plans/monthly-quarterly-annual/,P0,PUBLISHED,PASS_NO_DUP
+机场不限时流量包,一次性包vs周期套餐,套餐与计费,/plans/onetime-vs-recurring/,P1,PUBLISHED,PASS_NO_DUP
+机场流量重置,重置日与手动重置,套餐与计费,/plans/traffic-reset/,P1,PUBLISHED,PASS_NO_DUP
+机场多设备支持,并发IP统计机制,套餐与计费,/plans/multi-device-limit/,P1,PUBLISHED,PASS_NO_DUP
+机场套餐有效期|机场套餐续费,续费与覆盖规则,套餐与计费,/plans/renewal-and-validity/,P1,PUBLISHED,PASS_NO_DUP
+Shadowsocks是什么,SS协议基础知识,协议与客户端,/protocols/shadowsocks/,P1,PUBLISHED,PASS_NO_DUP
+VMess是什么,VMess协议与时间同步,协议与客户端,/protocols/vmess/,P1,PUBLISHED,PASS_NO_DUP
+VLESS是什么,VLESS与Reality传输,协议与客户端,/protocols/vless/,P0,PUBLISHED,PASS_NO_DUP
+Trojan协议是什么,Trojan TLS伪装原理,协议与客户端,/protocols/trojan/,P1,PUBLISHED,PASS_NO_DUP
+Hysteria 2是什么,QUIC高丢包协议,协议与客户端,/protocols/hysteria2/,P1,PUBLISHED,PASS_NO_DUP
+Clash是什么|Mihomo是什么,内核演进与桌面端,协议与客户端,/protocols/clash-vs-mihomo/,P0,PUBLISHED,PASS_NO_DUP
+Shadowrocket怎么使用,iOS小火箭基础,协议与客户端,/protocols/shadowrocket-basics/,P0,PUBLISHED,PASS_NO_DUP
+v2rayN怎么使用,Windows客户端基础,协议与客户端,/protocols/v2rayn-basics/,P0,PUBLISHED,PASS_NO_DUP
+sing-box是什么,通用代理核心基础,协议与客户端,/protocols/sing-box-basics/,P1,PUBLISHED,PASS_NO_DUP
+2027机场推荐怎么选|好用机场怎么判断|稳定机场如何选择,资料阅读与核对方法,机场选购,/guides/how-to-read-airport-info/,P0,PUBLISHED,PASS_NO_DUP
+机场购买前注意事项,付款前六项核对,机场选购,/guides/what-to-check-before-buying/,P0,PUBLISHED,PASS_NO_DUP
+机场套餐如何比较,单价与倒挂核对,机场选购,/guides/how-to-compare-plan-prices/,P1,PUBLISHED,PASS_NO_DUP
+机场线路资料怎么看,区分术语与营销,机场选购,/guides/understanding-line-descriptions/,P1,PUBLISHED,PASS_NO_DUP
+机场服务信息如何核实|机场服务风险如何判断,可靠性核验标准,机场选购,/guides/verify-service-reliability/,P1,PUBLISHED,PASS_NO_DUP
+机场晚高峰卡顿,晚高峰波动成因,机场选购,/guides/peak-hour-speed-changes/,P1,PUBLISHED,PASS_NO_DUP
+机场节点连接失败,五步排障流程,机场选购,/guides/node-connection-troubleshooting/,P1,PUBLISHED,PASS_NO_DUP
+机场订阅失效怎么办,订阅更新失败排查,机场选购,/guides/subscription-update-troubleshooting/,P1,PUBLISHED,PASS_NO_DUP
+边缘节点等12家品牌名称,中性品牌档案查询,品牌资料,/brands/,P0,PUBLISHED,PASS_NO_RANKING

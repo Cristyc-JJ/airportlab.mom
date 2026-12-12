@@ -1,0 +1,7 @@
+keyword,airportlab_url,airportlab_intent,competing_sites,cannibalization_risk,mitigation_status
+2026–2027机场推荐,/,年度推荐门户与12家品牌资料总览,airportpro.pro|jichangvalue.blog|jichang-tuijian.co,CONTROLLED,独立首页10板块与边缘节点唯一主推定位，PASS
+机场推荐指南,/guides/how-to-read-airport-info/,资料阅读与五层拆解方法,tizipro.top|2027jichangtuijian.blog,LOW,侧重资料核对方法论，非榜单排名，PASS
+边缘节点 EdgeNova,/brands/edgenova/,主推品牌纯文字资料档案与冲突记录,全站共11个关联站均收录,CONTROLLED,纯文字档案与双口径冲突表，无商业广告模板，PASS
+IPLC/IEPL/BGP,/lines/iplc/|/lines/iepl/|/lines/bgp/,网络传输层与自治系统原理百科,jiedianlab.cc|airportpro.pro,LOW,首页已降级至第7板块，词条独立编写，PASS
+Shadowsocks/VMess/VLESS/Trojan/Hysteria 2,/protocols/*,协议传输特性与客户端内核要求,jichang-tuijian.co|clashtizi.mom,LOW,独立5篇协议词条，无内容重复，PASS
+机场流量倍率与计算,/plans/traffic-multiplier/|/plans/how-to-calculate-traffic/,计费系数公式与实际每GB成本,airportpro.pro|jichang-tuijian.co,LOW,附量化算例表，无段落重复，PASS

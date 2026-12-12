@@ -1,0 +1,206 @@
+---
+import '@/styles/tokens.css';
+import '@/styles/wiki.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  noindex?: boolean;
+  article?: boolean;
+  updatedAt?: string;
+  breadcrumbs?: Array<{ name: string; url: string }>;
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  canonical = Astro.url.pathname,
+  noindex = false,
+  article = false,
+  updatedAt = '2026-12-12',
+  breadcrumbs,
+  structuredData,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonical, Astro.site);
+const pathname = Astro.url.pathname;
+const fullTitle = title.includes('AirportLab') || title.includes('机场推荐博客') ? title : `${title} - AirportLab 机场推荐博客`;
+
+const nav = [
+  ['/', '首页'],
+  ['/brands/', '品牌资料'],
+  ['/guides/', '机场选购'],
+  ['/basics/', '机场基础'],
+  ['/lines/', '线路与节点'],
+  ['/plans/', '套餐与计费'],
+  ['/protocols/', '协议与客户端'],
+  ['/faq/', '常见问题'],
+];
+
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'Organization',
+    '@id': `${Astro.site}#organization`,
+    name: 'AirportLab 机场推荐博客',
+    url: Astro.site?.toString(),
+    logo: new URL('/favicon.svg', Astro.site).toString(),
+  },
+  {
+    '@type': 'WebSite',
+    '@id': `${Astro.site}#website`,
+    name: 'AirportLab｜机场推荐博客',
+    url: Astro.site?.toString(),
+    inLanguage: 'zh-CN',
+    publisher: { '@id': `${Astro.site}#organization` },
+  },
+  {
+    '@type': 'WebPage',
+    '@id': `${canonicalUrl}#webpage`,
+    url: canonicalUrl.toString(),
+    name: fullTitle,
+    description,
+    inLanguage: 'zh-CN',
+    dateModified: `${updatedAt}T00:00:00+08:00`,
+    isPartOf: { '@id': `${Astro.site}#website` },
+  },
+];
+
+if (breadcrumbs && breadcrumbs.length > 0) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    '@id': `${canonicalUrl}#breadcrumb`,
+    itemListElement: breadcrumbs.map((c, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: c.name,
+      item: new URL(c.url, Astro.site).toString(),
+    })),
+  });
+}
+
+const baseJsonLd = { '@context': 'https://schema.org', '@graph': graph };
+const extraSchemas = structuredData ? (Array.isArray(structuredData) ? structuredData : [structuredData]) : [];
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="canonical" href={canonicalUrl} />
+  {noindex && <meta name="robots" content="noindex,follow" />}
+  <meta property="og:type" content={article ? 'article' : 'website'} />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:site_name" content="AirportLab 机场推荐博客" />
+  <link rel="alternate" type="application/rss+xml" title="AirportLab RSS" href="/rss.xml" />
+  <script type="application/ld+json" set:html={JSON.stringify(baseJsonLd)} />
+  {extraSchemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+</head>
+<body>
+  <div class="reading-progress" data-reading-progress aria-hidden="true"></div>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="wiki-header">
+    <div class="wiki-header-inner">
+      <a class="wiki-brand" href="/">
+        <img src="/favicon.svg" alt="" width="24" height="24" aria-hidden="true" />
+        <span>AirportLab</span>
+        <small>机场推荐博客</small>
+      </a>
+      <nav class="wiki-nav" aria-label="主导航">
+        {nav.map(([href, label]) => (
+          <a
+            href={href}
+            aria-current={href === '/' ? (pathname === '/' ? 'page' : undefined) : pathname.startsWith(href) ? 'page' : undefined}
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+      <div class="wiki-header-actions">
+        <a class="wiki-search-link" href="/search/">站内搜索</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wiki-container">
+    {breadcrumbs && breadcrumbs.length > 0 && (
+      <nav class="wiki-breadcrumbs" aria-label="面包屑导航">
+        {breadcrumbs.map((crumb, index) => (
+          <>
+            {index > 0 && <span aria-hidden="true">/</span>}
+            {index === breadcrumbs.length - 1 ? (
+              <span aria-current="page" style="margin:0;color:var(--text-main);">{crumb.name}</span>
+            ) : (
+              <a href={crumb.url}>{crumb.name}</a>
+            )}
+          </>
+        ))}
+      </nav>
+    )}
+    <slot />
+  </main>
+
+  <footer class="wiki-footer">
+    <div class="wiki-footer-inner">
+      <div>
+        <strong>AirportLab｜机场推荐博客</strong>（airportlab.mom）— 2026–2027 机场推荐、品牌资料核对与知识科普站点。未核实数据一律标注待核实，不虚构实测结果。
+      </div>
+      <div class="wiki-footer-links">
+        <a href="/about/">关于本站</a>
+        <a href="/methodology/">资料核验方法</a>
+        <a href="/sitemap/">HTML 站点地图</a>
+        <a href="/search/">站内搜索</a>
+        <a href="/rss.xml">RSS 订阅</a>
+        <a href="/privacy/">隐私说明</a>
+        <a href="/disclaimer/">免责声明</a>
+      </div>
+      <div>最后全站资料核对：{updatedAt}</div>
+    </div>
+  </footer>
+
+  <script is:inline>
+    (() => {
+      const bar = document.querySelector('[data-reading-progress]');
+      const updateBar = () => {
+        if (!bar) return;
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        const p = h > 0 ? Math.min(Math.max(window.scrollY / h, 0), 1) : 0;
+        bar.style.transform = `scaleX(${p})`;
+      };
+      updateBar();
+      window.addEventListener('scroll', updateBar, { passive: true });
+
+      const tocLinks = Array.from(document.querySelectorAll('[data-toc-link]'));
+      if (tocLinks.length > 0) {
+        const targets = tocLinks
+          .map((link) => {
+            const id = link.getAttribute('data-toc-link');
+            const el = id ? document.getElementById(id) : null;
+            return el ? { link, el } : null;
+          })
+          .filter(Boolean);
+
+        const updateToc = () => {
+          let active = targets[0];
+          const offset = 110;
+          for (const item of targets) {
+            if (item.el.getBoundingClientRect().top <= offset) active = item;
+          }
+          for (const item of targets) {
+            item.link.classList.toggle('is-active', item === active);
+          }
+        };
+        updateToc();
+        window.addEventListener('scroll', updateToc, { passive: true });
+      }
+    })();
+  </script>
+</body>
+</html>

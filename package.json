@@ -9,6 +9,7 @@
     "build": "astro check && astro build",
     "postbuild": "npx pagefind --site dist",
     "audit": "node scripts/audit-airportlab.mjs",
+    "indexnow": "node scripts/submit-indexnow.mjs",
     "preview": "astro preview"
   },
   "dependencies": {

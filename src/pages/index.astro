@@ -127,7 +127,7 @@ const faqSchema = {
           </table>
         </div>
         <div class="editorial-actions">
-          <a class="btn-primary-plain" href={FEATURED_BRAND.registerUrl} target="_blank" rel="sponsored nofollow noopener">前往边缘节点官方注册</a>
+          <a class="btn-primary-plain" href={FEATURED_BRAND.registerUrl} data-random-urls={FEATURED_BRAND.registerUrls ? JSON.stringify(FEATURED_BRAND.registerUrls) : undefined} target="_blank" rel="sponsored nofollow noopener">前往边缘节点官方注册</a>
           <a class="btn-secondary-plain" href={`/brands/${FEATURED_BRAND.slug}/`}>查看边缘节点套餐详情与冲突说明</a>
         </div>
       </section>
@@ -149,7 +149,7 @@ const faqSchema = {
                   <span>{b.monthlyPriceSummary.split('（')[0]}</span>
                   <span>{b.protocols.join(' / ')}</span>
                   <a href={`/brands/${b.slug}/`}>详情</a>
-                  <a href={b.registerUrl} target="_blank" rel="sponsored nofollow noopener">注册入口</a>
+                  <a href={b.registerUrl} data-random-urls={b.registerUrls ? JSON.stringify(b.registerUrls) : undefined} target="_blank" rel="sponsored nofollow noopener">注册入口</a>
                 </div>
               </div>
               <p class="brand-dir-summary">线路：{b.lineInfo} ｜ 流量：{b.trafficSummary} ｜ 倍率：{b.multiplier}</p>

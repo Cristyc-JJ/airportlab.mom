@@ -200,6 +200,25 @@ const extraSchemas = structuredData ? (Array.isArray(structuredData) ? structure
         updateToc();
         window.addEventListener('scroll', updateToc, { passive: true });
       }
+      const randomLinks = Array.from(document.querySelectorAll('[data-random-urls]'));
+      if (randomLinks.length > 0) {
+        const pickRandomUrl = (el) => {
+          try {
+            const urls = JSON.parse(el.getAttribute('data-random-urls') || '[]');
+            if (Array.isArray(urls) && urls.length > 0) {
+              const picked = urls[Math.floor(Math.random() * urls.length)];
+              if (typeof picked === 'string' && picked) {
+                el.setAttribute('href', picked);
+              }
+            }
+          } catch {}
+        };
+        for (const el of randomLinks) {
+          pickRandomUrl(el);
+          el.addEventListener('click', () => pickRandomUrl(el));
+          el.addEventListener('auxclick', () => pickRandomUrl(el));
+        }
+      }
     })();
   </script>
 </body>

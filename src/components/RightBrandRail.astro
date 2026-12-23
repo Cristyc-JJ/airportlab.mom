@@ -32,7 +32,7 @@ const latestArticles = (await getCollection('wiki')).slice(0, 5);
       </div>
       <p style="font-size:0.82rem;margin-bottom:8px;">全线 IPLC 专线与 1x 倍率，不限同时在线设备数，覆盖体验月付、标准月付、限时年付及不限时流量包。</p>
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
-        <a class="btn-primary-plain" style="padding:5px 10px;font-size:0.82rem;" href={FEATURED_BRAND.registerUrl} target="_blank" rel="sponsored nofollow noopener">官方注册入口</a>
+        <a class="btn-primary-plain" style="padding:5px 10px;font-size:0.82rem;" href={FEATURED_BRAND.registerUrl} data-random-urls={FEATURED_BRAND.registerUrls ? JSON.stringify(FEATURED_BRAND.registerUrls) : undefined} target="_blank" rel="sponsored nofollow noopener">官方注册入口</a>
         <a class="btn-secondary-plain" style="padding:5px 10px;font-size:0.82rem;" href={`/brands/${FEATURED_BRAND.slug}/`}>品牌档案</a>
       </div>
     </div>

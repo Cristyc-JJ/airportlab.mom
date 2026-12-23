@@ -142,7 +142,7 @@ const sources = brand.sources.map((s) => ({
   <section aria-labelledby="entry">
     <h2 id="entry">6. 注册入口与核验记录</h2>
     <p>
-      <a class="brand-cta-link" href={brand.registerUrl} target="_blank" rel="sponsored nofollow noopener">
+      <a class="brand-cta-link" href={brand.registerUrl} data-random-urls={brand.registerUrls ? JSON.stringify(brand.registerUrls) : undefined} target="_blank" rel="sponsored nofollow noopener">
         前往 {brand.name} 官方注册入口
       </a>
     </p>

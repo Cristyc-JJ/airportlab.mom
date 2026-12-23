@@ -34,7 +34,7 @@ import { BRANDS, FEATURED_BRAND } from '@/data/brands';
       </p>
       <p>
         <a href={`/brands/${FEATURED_BRAND.slug}/`}>查看边缘节点完整档案</a> ｜
-        <a href={FEATURED_BRAND.registerUrl} target="_blank" rel="sponsored nofollow noopener">官网注册入口</a>
+        <a href={FEATURED_BRAND.registerUrl} data-random-urls={FEATURED_BRAND.registerUrls ? JSON.stringify(FEATURED_BRAND.registerUrls) : undefined} target="_blank" rel="sponsored nofollow noopener">官网注册入口</a>
       </p>
     </div>
 
@@ -69,7 +69,7 @@ import { BRANDS, FEATURED_BRAND } from '@/data/brands';
               <td>{b.protocols.join(' / ')}</td>
               <td>{b.multiplier}</td>
               <td><a href={`/brands/${b.slug}/`}>查看档案</a></td>
-              <td><a href={b.registerUrl} target="_blank" rel="sponsored nofollow noopener">官方入口</a></td>
+              <td><a href={b.registerUrl} data-random-urls={b.registerUrls ? JSON.stringify(b.registerUrls) : undefined} target="_blank" rel="sponsored nofollow noopener">官方入口</a></td>
             </tr>
           ))}
         </tbody>

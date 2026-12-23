@@ -24,6 +24,7 @@ export interface BrandRecord {
   logo: string;
   isFeatured: boolean;
   registerUrl: string;
+  registerUrls?: string[];
   verificationStatus: 'VERIFIED' | 'VERIFIED_HTTP_REDIRECT';
   summary: string;
   lineInfo: string;
@@ -54,7 +55,12 @@ export const BRANDS: BrandRecord[] = [
     englishName: 'EdgeNova',
     logo: '/images/brands/edgenova.webp',
     isFeatured: true,
-    registerUrl: 'https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    registerUrl: 'https://vip02.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    registerUrls: [
+      'https://vip02.edgenovaaff.cc/#/register?code=WWiIvxL9',
+      'https://vip03.edgenovaaff.cc/#/register?code=WWiIvxL9',
+      'https://vip01.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    ],
     verificationStatus: 'VERIFIED',
     summary:
       '边缘节点（EdgeNova）为本站唯一重点介绍品牌，定位全线 IPLC 专线机场。公开资料涵盖 ¥15 体验月付（50GB）、¥22–¥200 常规月付梯度（120GB–1000GB）、限时年付以及永久不限时流量包，标注全节点 1x 倍率且不限同时在线设备数。',
